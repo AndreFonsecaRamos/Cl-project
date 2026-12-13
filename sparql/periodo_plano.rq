@@ -1,0 +1,25 @@
+# Treinos planeados para um atleta em dias de calendário.
+# Parâmetros: ?atleta, ?inicio e ?fim (ambos incluídos, xsd:date)
+# Usada em: P4, conflitos
+
+PREFIX remo: <http://example.org/remo#>
+
+
+SELECT ?data ?descricao ?fonte ?nota ?prescritos_m ?estimados_m ?segmentos_sem_distancia ?alternativa
+WHERE {
+    ?plano a remo:PlanoTreino;
+        remo:paraAtleta ?atleta;
+        remo:dataPlaneada ?data;
+        remo:descricao ?descricao;
+        remo:fonte ?fonte.
+    FILTER (?data >= ?inicio && ?data <= ?fim)
+    OPTIONAL { ?plano remo:notaPlano ?nota. }
+    OPTIONAL {
+        ?plano remo:temOpcaoPlaneada ?opcao.
+        ?opcao remo:volumePrescritoM ?prescritos_m;
+               remo:volumeEstimadoM ?estimados_m;
+               remo:segmentosSemDistancia ?segmentos_sem_distancia;
+               remo:eAlternativa ?alternativa.
+    }
+}
+ORDER BY ?data

@@ -1,0 +1,53 @@
+# Sessões de um atleta num período, com início (estimado) e fim, distância, duração, ritmo, potência,
+# FC média e cadência. O período filtra pelo início.
+# Parâmetros: ?atleta, ?inicio (incluído), ?fim (excluído)
+# Usada em: P1, P2, P4, conflitos
+# Notas:
+# - Cada parte está no seu bloco { } para o rdflib escolher primeiro as sessões do período
+#   e só depois ir às observações de cada uma. Tudo num bloco só demorava 1,6 s numa semana.
+# - Propriedade observada numa variável + FILTER: com ela fixa, o rdflib percorre as
+#   observações dessa grandeza no grafo todo.
+# - FC e cadência em OPTIONAL: as sessões sem leitura ficam com o valor vazio.
+# - Potência pela fórmula do Concept2: 2.8 / (s/m)^3.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+SELECT ?sessao ?data ?data_fim ?distancia_m ?duracao_s ?ritmo_s500 ?potencia_w ?fc_media_bpm ?cadencia_spm
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?data_fim;
+            remo:realizadaPor ?atleta.
+        FILTER (?data >= ?inicio && ?data < ?fim)
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?prop_distancia;
+            sosa:hasSimpleResult ?distancia_m.
+        FILTER (?prop_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?prop_duracao;
+            sosa:hasSimpleResult ?duracao_s.
+        FILTER (?prop_duracao = remo:duracaoAtivaS)
+    }
+    OPTIONAL {
+        ?obs_fc sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?prop_fc;
+            sosa:hasSimpleResult ?fc_media_bpm.
+        FILTER (?prop_fc = remo:fcMedia)
+    }
+    OPTIONAL {
+        ?obs_cadencia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?prop_cadencia;
+            sosa:hasSimpleResult ?cadencia_spm.
+        FILTER (?prop_cadencia = remo:cadenciaMedia)
+    }
+
+    BIND(500 * ?duracao_s / ?distancia_m AS ?ritmo_s500)
+    BIND(2.8 / ((?duracao_s / ?distancia_m) * (?duracao_s / ?distancia_m) * (?duracao_s / ?distancia_m)) AS ?potencia_w)
+}
+ORDER BY ?data

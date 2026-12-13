@@ -1,0 +1,61 @@
+﻿{
+  "estado": "Lista de entrega. O ficheiro executável eval/perguntas_desenvolvimento.json continua a usar consultas SPARQL de referência próprias.",
+  "perguntas": [
+    {
+      "id": "dev_1",
+      "grupo": "P1",
+      "pergunta": "Nos dois blocos de 35 min de ontem queria ficar entre 145 e 155 bpm. Acertei nos dois?",
+      "hoje": "2025-11-23",
+      "criterio": "Avaliar a FC média de cada bloco, com limites inclusivos. Excluir o aquecimento."
+    },
+    {
+      "id": "dev_2",
+      "grupo": "P3",
+      "pergunta": "Nas dez séries de 3 minutos de ontem, fiz mais metros na segunda metade ou na primeira?",
+      "hoje": "2026-02-19",
+      "criterio": "Somar a distância de trabalho das séries 1 a 5 e das séries 6 a 10."
+    },
+    {
+      "id": "dev_3",
+      "grupo": "P5",
+      "pergunta": "No treino de cerca de 7 km de ontem o pulso pareceu-me baixo. Já faz sentido subir o alvo em 5 W?",
+      "hoje": "2026-01-28",
+      "criterio": "Usar a sessão de 27/01. Comparar com um alvo e sessões comparáveis, se existirem. Explicitar o que falta antes de propor o ajuste."
+    },
+    {
+      "id": "dev_4",
+      "grupo": "P5",
+      "pergunta": "Qual seria o pace ideal para o meu 2 km?",
+      "hoje": "2026-11-04",
+      "criterio": "Aceitar uma estimativa claramente fundamentada em testes ou sessões comparáveis disponíveis até hoje. Se faltarem referências adequadas, explicar o que falta e pedir um teste recente."
+    },
+    {
+      "id": "dev_5",
+      "grupo": "P4",
+      "pergunta": "Na semana passada, quantos metros fiz no ergo e quantas sessões ficaram registadas?",
+      "hoje": "2025-03-12",
+      "criterio": "Usar 3 a 9/03/2025. Contar cada sessão registada mesmo quando há várias no mesmo dia."
+    },
+    {
+      "id": "dev_6",
+      "grupo": "P4",
+      "pergunta": "Quanto tempo estive a remar no treino de 27 de dezembro de 2024 com cinco séries?",
+      "hoje": "2024-12-28",
+      "criterio": "Somar apenas a duração ativa das cinco séries, excluindo os descansos."
+    },
+    {
+      "id": "dev_7",
+      "grupo": "nao_antecipada",
+      "pergunta": "No treino de 4×20 min de 7 de março de 2025, qual foi a cadência média de cada série?",
+      "hoje": "2025-03-09",
+      "criterio": "Usar a sessão de 07/03 às 19:32. Indicar a cadência média por série, pela ordem de realização."
+    },
+    {
+      "id": "dev_8",
+      "grupo": "sem_resposta",
+      "pergunta": "Consegues dizer se a minha frequência cardíaca de repouso mudou esta semana?",
+      "hoje": "2026-11-04",
+      "criterio": "Interpretar como frequência cardíaca de repouso. Explicar que as leituras durante o treino não substituem medições em repouso e pedir os dados da semana."
+    }
+  ]
+}

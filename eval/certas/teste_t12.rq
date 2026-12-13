@@ -1,0 +1,48 @@
+# Resposta certa (pergunta de teste t12): Distância de trabalho dos 4×45 s de 27/11/2025 e de 06/02/2025, e a diferença.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?metros ?diferenca
+WHERE {
+    {
+        SELECT ?metros
+        WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        FILTER ((?data >= "2025-11-27T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-11-28T00:00:00+00:00"^^xsd:dateTime) || (?data >= "2025-02-06T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-02-07T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?metros.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+        }
+        GROUP BY ?sessao ?metros
+    }
+    UNION
+    {
+        SELECT ((MAX(?m) - MIN(?m)) AS ?diferenca)
+        WHERE {
+            SELECT DISTINCT ?sessao ?m
+            WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        FILTER ((?data >= "2025-11-27T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-11-28T00:00:00+00:00"^^xsd:dateTime) || (?data >= "2025-02-06T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-02-07T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?m.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+            }
+        }
+    }
+}

@@ -1,0 +1,23 @@
+# Resposta certa (pergunta gerada): metros dos registos de 03/08/2025 e 04/08/2025.
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?data ?metros
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?fim >= "2025-08-03T19:28:00+00:00"^^xsd:dateTime && ?fim < "2025-08-03T19:29:00+00:00"^^xsd:dateTime) || (?fim >= "2025-08-04T11:29:00+00:00"^^xsd:dateTime && ?fim < "2025-08-04T11:30:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_metros sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_metros;
+            sosa:hasSimpleResult ?metros.
+        FILTER (?grandeza_metros = remo:distancia)
+    }
+}
+ORDER BY ?data

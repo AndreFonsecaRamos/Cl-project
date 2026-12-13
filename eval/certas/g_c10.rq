@@ -1,0 +1,23 @@
+# Resposta certa (pergunta gerada): metros dos registos de 29/11/2025 e 25/02/2026.
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?data ?metros
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?data >= "2025-11-29T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-11-30T00:00:00+00:00"^^xsd:dateTime) || (?data >= "2026-02-25T00:00:00+00:00"^^xsd:dateTime && ?data < "2026-02-26T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_metros sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_metros;
+            sosa:hasSimpleResult ?metros.
+        FILTER (?grandeza_metros = remo:distancia)
+    }
+}
+ORDER BY ?data

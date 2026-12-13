@@ -1,0 +1,22 @@
+# Resposta certa (pergunta gerada): soma de distancia dos 2 registos de 19/03/2025.
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (SUM(?distancia) AS ?metros)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?data >= "2025-03-19T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-03-20T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+}

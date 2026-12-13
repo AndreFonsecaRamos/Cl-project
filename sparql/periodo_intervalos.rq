@@ -1,0 +1,28 @@
+# Intervalos de um atleta num período, com métricas e variações entre terços.
+# Parâmetros: ?atleta, ?inicio (incluído), ?fim (excluído)
+# Usada em: P3
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+SELECT ?sessao ?data ?ordem ?propriedade ?valor
+WHERE {
+    ?sessao a remo:Sessao;
+        remo:realizadaPor ?atleta;
+        remo:dataInicio ?data;
+        remo:temIntervalo ?intervalo.
+    ?intervalo remo:ordemNoTreino ?ordem.
+    FILTER (?data >= ?inicio && ?data < ?fim)
+
+    OPTIONAL {
+        ?observacao sosa:hasFeatureOfInterest ?intervalo;
+            sosa:observedProperty ?propriedade;
+            sosa:hasSimpleResult ?valor.
+        FILTER (?propriedade IN (
+            remo:distancia, remo:duracaoAtivaS, remo:cadenciaMedia,
+            remo:fcMedia, remo:fcMin, remo:fcMax,
+            remo:variacaoFcEntreTercosBpm, remo:variacaoPotenciaEntreTercosW
+        ))
+    }
+}
+ORDER BY ?data ?sessao ?ordem

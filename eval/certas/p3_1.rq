@@ -1,0 +1,30 @@
+# Resposta certa (pergunta final p3_1): Ritmo de cada série do 3×4000 de 15/12/2024, pela ordem.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?ordem ?ritmo_s500
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2024-12-15T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-16T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    BIND(500 * ?duracao / ?distancia AS ?ritmo_s500)
+}
+ORDER BY ?ordem

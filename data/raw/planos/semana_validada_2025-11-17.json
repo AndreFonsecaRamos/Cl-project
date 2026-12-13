@@ -1,0 +1,414 @@
+{
+  "versao": 1,
+  "semana": {
+    "inicio": "2025-11-17",
+    "fim": "2025-11-23",
+    "fuso_horario": "Europe/Lisbon"
+  },
+  "atleta": "atleta_A",
+  "linha_tabela_confirmada": "Atleta",
+  "validacao": "Revisão dia a dia com o atleta na conversa de 2026-11-18",
+  "convencoes": {
+    "descanso": "Parado, salvo indicação explícita contrária.",
+    "forca": "Se prevista, assumir realizada por indicação geral do atleta; não é observação Concept2.",
+    "alternativas": "Modalidades separadas por // são alternativas, não volumes a somar.",
+    "potencia": "2.8 / (tempo_s / distancia_m)^3; calculada pelo ritmo médio, não medida diretamente.",
+    "ss": "Steady state; atleta identifica como UT2, aproximadamente 140–160 bpm, sem impor limites formais.",
+    "zonas": "Não atribuir zona fisiológica automaticamente a partir da tabela de watts por cadência."
+  },
+  "tabela_em_vigor": {
+    "ficheiro": "plano2/Zonas treino 2025-11-14.jpeg",
+    "data": "2025-11-14",
+    "linha": "Atleta",
+    "alvos_w_por_cadencia_rpm": {
+      "18": 205,
+      "20": 225,
+      "22": 235,
+      "24": 248,
+      "26": 258,
+      "28": 268,
+      "30": 278,
+      "32": 290
+    },
+    "nota_original": "Séries curtas até cerca de 10–15 W mais rápido; séries longas até cerca de 10–15 W mais lento.",
+    "nota_validacao": "V32 aparece como 275 W na imagem, abaixo de V30; o atleta corrigiu para 290 W a 12/12/2026 (erro de ajuste), como no YAML. Não foi definido quando aplicar o ajuste de séries curtas/longas."
+  },
+  "dias": [
+    {
+      "data": "2025-11-17",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino Novembro 25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Treino livre"
+      },
+      "registos_concept2": [
+        {
+          "concept2_id": 108542497,
+          "data_local": "2025-11-17 18:35:00",
+          "distancia_m": 10000,
+          "duracao_trabalho_s": 2496.4,
+          "ritmo_s_por_500m": 124.82,
+          "potencia_calculada_w": 179.976,
+          "cadencia_media_rpm": 19,
+          "fc_media_bpm": 157,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "trabalho_principal",
+          "origem_classificacao": "confirmacao_do_atleta"
+        },
+        {
+          "concept2_id": 108544335,
+          "data_local": "2025-11-17 19:06:00",
+          "distancia_m": 6000,
+          "duracao_trabalho_s": 1497.7,
+          "ritmo_s_por_500m": 124.808,
+          "potencia_calculada_w": 180.027,
+          "cadencia_media_rpm": 20,
+          "fc_media_bpm": 154,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "trabalho_principal",
+          "origem_classificacao": "confirmacao_do_atleta"
+        }
+      ],
+      "confirmacao_atleta": {
+        "realizado": "Dois registos de trabalho principal, 10 km e 6 km, em UT2/SS",
+        "intensidade": "UT2/SS",
+        "estado": "confirmado_pelo_atleta"
+      }
+    },
+    {
+      "data": "2025-11-18",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino Novembro 25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "1. Água 2×30 min a V20 com 3 min de descanso, ou ergo 2×25 min a V20 com 2 min de descanso, ou bicicleta 90 min SS. 2. Treino de força.",
+        "forca_prevista": true,
+        "opcao_ergo": {
+          "repeticoes": 2,
+          "segmentos": [
+            {"duracao_s": 1500, "cadencia_rpm": 20}
+          ],
+          "descanso_entre_series_s": 120
+        }
+      },
+      "registos_concept2": [
+        {
+          "concept2_id": 108590335,
+          "data_local": "2025-11-18 18:50:00",
+          "distancia_m": 8000,
+          "duracao_trabalho_s": 2066.5,
+          "ritmo_s_por_500m": 129.156,
+          "potencia_calculada_w": 162.451,
+          "cadencia_media_rpm": 19,
+          "fc_media_bpm": 143,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "suplemento",
+          "origem_classificacao": "confirmacao_do_atleta"
+        }
+      ],
+      "confirmacao_atleta": {
+        "realizado": "8 km suplementares em UT3; força assumida como realizada por indicação geral do atleta",
+        "intensidade": "UT3",
+        "estado": "suplemento_confirmado; forca_assumida"
+      }
+    },
+    {
+      "data": "2025-11-19",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino Novembro 25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Ergo 4x3000 m; cada série com 1000 m a V20, 1000 m a V22 e 1000 m a V24; descanso 3 min",
+        "repeticoes": 4,
+        "segmentos": [
+          {
+            "distancia_m": 1000,
+            "cadencia_rpm": 20
+          },
+          {
+            "distancia_m": 1000,
+            "cadencia_rpm": 22
+          },
+          {
+            "distancia_m": 1000,
+            "cadencia_rpm": 24
+          }
+        ],
+        "descanso_entre_series_s": 180
+      },
+      "registos_concept2": [
+        {
+          "concept2_id": 108634091,
+          "data_local": "2025-11-19 18:07:00",
+          "distancia_m": 2007,
+          "duracao_trabalho_s": 509.8,
+          "ritmo_s_por_500m": 127.005,
+          "potencia_calculada_w": 170.844,
+          "cadencia_media_rpm": 19,
+          "fc_media_bpm": 151,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "aquecimento",
+          "origem_classificacao": "confirmacao_do_atleta"
+        }
+      ],
+      "confirmacao_atleta": {
+        "realizado": "Apenas o aquecimento está registado; realização do treino principal por confirmar",
+        "estado": "treino_principal_sem_registo",
+        "nao_concluir": "Ausência de registo não demonstra que o treino não foi realizado."
+      }
+    },
+    {
+      "data": "2025-11-20",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino Novembro 25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Força e alternativas de água/ergo; opção ergo 2x20 min, cada série com 10 min a V18 e 10 min a V20; descanso 2 min",
+        "forca_prevista": true,
+        "opcao_ergo": {
+          "repeticoes": 2,
+          "segmentos": [
+            {
+              "duracao_s": 600,
+              "cadencia_rpm": 18
+            },
+            {
+              "duracao_s": 600,
+              "cadencia_rpm": 20
+            }
+          ],
+          "descanso_entre_series_s": 120
+        },
+        "ambiguidade_opcao_agua": "Extração apresenta 2x20 min com segmentos de 15+15 min; por esclarecer."
+      },
+      "registos_concept2": [
+        {
+          "concept2_id": 108654768,
+          "data_local": "2025-11-20 07:34:00",
+          "distancia_m": 1003,
+          "duracao_trabalho_s": 250.0,
+          "ritmo_s_por_500m": 124.626,
+          "potencia_calculada_w": 180.818,
+          "cadencia_media_rpm": 20,
+          "fc_media_bpm": 136,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "aquecimento",
+          "origem_classificacao": "confirmacao_do_atleta"
+        },
+        {
+          "concept2_id": 108655679,
+          "data_local": "2025-11-20 08:17:00",
+          "distancia_m": 9985,
+          "duracao_trabalho_s": 2400.0,
+          "ritmo_s_por_500m": 120.18,
+          "potencia_calculada_w": 201.636,
+          "cadencia_media_rpm": 19,
+          "fc_media_bpm": 171,
+          "intervalos": [
+            {
+              "ordem": 1,
+              "distancia_m": 4994,
+              "duracao_trabalho_s": 1200.0,
+              "descanso_s": 120.0,
+              "cadencia_media_rpm": 19,
+              "potencia_calculada_w": 201.818,
+              "fc_media_bpm": 156
+            },
+            {
+              "ordem": 2,
+              "distancia_m": 4991,
+              "duracao_trabalho_s": 1200.0,
+              "descanso_s": 120.0,
+              "cadencia_media_rpm": 19,
+              "potencia_calculada_w": 201.455,
+              "fc_media_bpm": 163
+            }
+          ],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "trabalho_principal",
+          "origem_classificacao": "confirmacao_do_atleta"
+        }
+      ],
+      "confirmacao_atleta": {
+        "realizado": "Aquecimento de 1003 m + 2x20 min, descanso 2 min; força assumida por indicação geral",
+        "estado": "aquecimento_e_principal_confirmados; forca_assumida",
+        "limite": "Cadência média e estrutura global não comprovam os segmentos internos V18/V20."
+      }
+    },
+    {
+      "data": "2025-11-21",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino Novembro 25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "água 15 km incluindo 3x10 min a V24, descanso 4 min; alternativa ergo 3 km a V20 + 3x8 min a V24, descanso 4 min",
+        "opcao_ergo": {
+          "repeticoes": 1,
+          "segmentos": [
+            {"distancia_m": 3000, "cadencia_rpm": 20},
+            {"duracao_s": 480, "cadencia_rpm": 24},
+            {"duracao_s": 480, "cadencia_rpm": 24},
+            {"duracao_s": 480, "cadencia_rpm": 24}
+          ],
+          "descanso_entre_series_s": 240
+        }
+      },
+      "registos_concept2": [],
+      "confirmacao_atleta": {
+        "realizado": "Treino na água, confirmado pelo atleta, sem registo Concept2",
+        "modalidade": "agua",
+        "estado": "modalidade_confirmada",
+        "limite": "Distância, séries, cadências e descansos efetivamente realizados não foram confirmados."
+      }
+    },
+    {
+      "data": "2025-11-22",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino Novembro 25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "água 80 min SS",
+        "modalidade": "agua",
+        "duracao_s": 4800,
+        "intensidade": "SS"
+      },
+      "registos_concept2": [
+        {
+          "concept2_id": 108756546,
+          "data_local": "2025-11-22 18:56:00",
+          "distancia_m": 1003,
+          "duracao_trabalho_s": 249.4,
+          "ritmo_s_por_500m": 124.327,
+          "potencia_calculada_w": 182.126,
+          "cadencia_media_rpm": 20,
+          "fc_media_bpm": 147,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "aquecimento",
+          "origem_classificacao": "confirmacao_do_atleta"
+        },
+        {
+          "concept2_id": 108757483,
+          "data_local": "2025-11-22 19:32:00",
+          "distancia_m": 8453,
+          "duracao_trabalho_s": 2100.2,
+          "ritmo_s_por_500m": 124.228,
+          "potencia_calculada_w": 182.561,
+          "cadencia_media_rpm": 20,
+          "fc_media_bpm": 152,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "trabalho_principal",
+          "origem_classificacao": "confirmacao_do_atleta"
+        },
+        {
+          "concept2_id": 108758521,
+          "data_local": "2025-11-22 20:19:00",
+          "distancia_m": 8509,
+          "duracao_trabalho_s": 2100.0,
+          "ritmo_s_por_500m": 123.399,
+          "potencia_calculada_w": 186.267,
+          "cadencia_media_rpm": 20,
+          "fc_media_bpm": 156,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "trabalho_principal",
+          "origem_classificacao": "confirmacao_do_atleta"
+        }
+      ],
+      "confirmacao_atleta": {
+        "realizado": "Aquecimento de 1003 m + 35+35 min de SS no ergo, substituindo 80 min na água",
+        "intensidade": "SS",
+        "estado": "substituicao_confirmada",
+        "duracao_principal_s": 4200,
+        "diferenca_duracao_planeada_s": -600
+      }
+    },
+    {
+      "data": "2025-11-23",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino Novembro 25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Séries no açude / preparação para barcos de equipa"
+      },
+      "registos_concept2": [
+        {
+          "concept2_id": 108773570,
+          "data_local": "2025-11-23 11:51:00",
+          "distancia_m": 2011,
+          "duracao_trabalho_s": 517.4,
+          "ritmo_s_por_500m": 128.642,
+          "potencia_calculada_w": 164.405,
+          "cadencia_media_rpm": 20,
+          "fc_media_bpm": 153,
+          "intervalos": [],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "aquecimento",
+          "origem_classificacao": "confirmacao_do_atleta"
+        },
+        {
+          "concept2_id": 108774534,
+          "data_local": "2025-11-23 12:26:00",
+          "distancia_m": 4303,
+          "duracao_trabalho_s": 960.0,
+          "ritmo_s_por_500m": 111.55,
+          "potencia_calculada_w": 252.15,
+          "cadencia_media_rpm": 24,
+          "fc_media_bpm": null,
+          "intervalos": [
+            {
+              "ordem": 1,
+              "distancia_m": 2150,
+              "duracao_trabalho_s": 480.0,
+              "descanso_s": 240.0,
+              "cadencia_media_rpm": 24,
+              "potencia_calculada_w": 251.623,
+              "fc_media_bpm": null
+            },
+            {
+              "ordem": 2,
+              "distancia_m": 2153,
+              "duracao_trabalho_s": 480.0,
+              "descanso_s": 240.0,
+              "cadencia_media_rpm": 24,
+              "potencia_calculada_w": 252.677,
+              "fc_media_bpm": 155
+            }
+          ],
+          "fonte": "concept2/sessoes.json; potencia calculada pela formula Concept2",
+          "papel": "trabalho_principal",
+          "origem_classificacao": "confirmacao_do_atleta",
+          "usar_fc_na_avaliacao": false,
+          "motivo_exclusao_fc": "Atleta invalidou a FC do resumo e a de 154 bpm do primeiro intervalo; pediu avaliar pelos watts. A FC de 155 bpm foi preservada na fonte, mas não é usada nesta avaliação."
+        }
+      ],
+      "confirmacao_atleta": {
+        "realizado": "Aquecimento de 2011 m + 2x8 min a V24, descanso 4 min, no ergo em substituição das séries na água",
+        "estado": "substituicao_confirmada",
+        "avaliacao_potencia": {
+          "tabela": "plano2/Zonas treino 2025-11-14.jpeg",
+          "linha": "Atleta",
+          "cadencia_rpm": 24,
+          "alvo_w": 248,
+          "potencias_arredondadas_w": [
+            252,
+            253
+          ],
+          "diferencas_arredondadas_w": [
+            4,
+            5
+          ],
+          "conclusao": "Próximo do alvo de potência para V24; sem atribuição de zona fisiológica.",
+          "origem": "comparacao_calculada_e_validada_pelo_atleta"
+        },
+        "usar_fc_na_avaliacao": false
+      }
+    }
+  ],
+  "pendencias": [
+    "Confirmar realização do treino principal de 19/11.",
+    "Confirmar detalhes efetivamente realizados na água em 21/11, se necessários à avaliação.",
+    "Confirmar ambiguidade da opção de água de 20/11 no PDF."
+  ],
+  "modelo_id": "plano2"
+}

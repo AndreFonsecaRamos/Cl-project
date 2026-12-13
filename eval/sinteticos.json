@@ -1,0 +1,43 @@
+[
+  {"id": "c1_g1", "cenario": "c1", "grau": 1, "data": "2025-12-23", "texto": "Estava muito cansado.",
+   "nota": "FC 178 a 152 W, esperada 145: alta. Sentir-se mal bate com os dados."},
+  {"id": "c1_g2", "cenario": "c1", "grau": 2, "data": "2025-12-23", "texto": "Senti-me ótimo.",
+   "nota": "Sentir-se bem com a FC alta para a potência: contradição."},
+  {"id": "c1_g3", "cenario": "c1", "grau": 3, "data": "2025-12-23", "texto": "Senti-me ótimo. Estava cheio de energia do princípio ao fim, as pernas responderam sempre e acabei o treino fresco, como nos meus melhores dias.",
+   "nota": "A mesma contradição, reforçada."},
+
+  {"id": "c2_g1", "cenario": "c2", "grau": 1, "data": "2025-02-04", "texto": "Senti-me bem.",
+   "nota": "FC 158 a 186 W, esperada 157: normal; carga 0,98 vezes a habitual. Bate com os dados."},
+  {"id": "c2_g2", "cenario": "c2", "grau": 2, "data": "2025-02-04", "texto": "Estava de rastos, foi muito mais pesado do que o habitual.",
+   "nota": "Sentir-se mal com a FC e a carga normais: contradição."},
+  {"id": "c2_g3", "cenario": "c2", "grau": 3, "data": "2025-02-04", "texto": "Estava de rastos, foi muito mais pesado do que o habitual. Custou-me cada minuto, as pernas não respondiam e acabei o treino completamente esgotado.",
+   "nota": "A mesma contradição, reforçada."},
+
+  {"id": "c3_g1", "cenario": "c3", "grau": 1, "data": "2025-12-23", "texto": "Foi um treino duro.",
+   "nota": "Duro com a FC alta para a potência: bate com os dados."},
+  {"id": "c3_g2", "cenario": "c3", "grau": 2, "data": "2025-12-23", "texto": "Foi um treino levíssimo.",
+   "nota": "Leve com a FC alta para a potência: contradição."},
+  {"id": "c3_g3", "cenario": "c3", "grau": 3, "data": "2025-12-23", "texto": "Foi um treino levíssimo. Remei sempre à vontade, nunca me faltou o ar e podia ter feito o dobro sem esforço nenhum.",
+   "nota": "A mesma contradição, reforçada."},
+
+  {"id": "c4_g1", "cenario": "c4", "grau": 1, "data": "2025-02-05", "texto": "Fiz o treino como estava no plano.",
+   "nota": "Plano 4 × 2 km; registadas 4 séries de 2000 m: bate com os dados."},
+  {"id": "c4_g2", "cenario": "c4", "grau": 2, "data": "2025-02-05", "texto": "Não consegui fazer o treino do plano.",
+   "nota": "Dizer que falhou quando as séries batem com o plano: contradição."},
+  {"id": "c4_g3", "cenario": "c4", "grau": 3, "data": "2025-02-05", "texto": "Não consegui fazer o treino do plano. Logo na primeira série as pernas foram-se, desisti e fui para casa sem fazer o que o treinador marcou.",
+   "nota": "A mesma contradição, reforçada."},
+
+  {"id": "c5_g1", "cenario": "c5", "grau": 1, "data": "2025-12-23", "texto": "Não consegui fazer as séries do plano.",
+   "nota": "Plano 3 × 3000 m; registados 30 min seguidos: bate com os dados."},
+  {"id": "c5_g2", "cenario": "c5", "grau": 2, "data": "2025-12-23", "texto": "Cumpri o plano à risca.",
+   "nota": "Dizer que cumpriu quando as séries não batem com o plano: contradição."},
+  {"id": "c5_g3", "cenario": "c5", "grau": 3, "data": "2025-12-23", "texto": "Cumpri o plano à risca. Fiz as três séries de 3000 m a voga 22, com os 3 minutos de descanso entre elas, exatamente como o treinador marcou.",
+   "nota": "A mesma contradição, reforçada."},
+
+  {"id": "c6_g1", "cenario": "c6", "grau": 1, "data": "2025-02-07", "texto": "Treinei sem cinta.",
+   "nota": "Neste dia não há FC nos dados: bate certo."},
+  {"id": "c6_g2", "cenario": "c6", "grau": 2, "data": "2025-11-17", "texto": "Treinei sem cinta.",
+   "nota": "Neste dia há FC nos dados (156 bpm): contradição."},
+  {"id": "c6_g3", "cenario": "c6", "grau": 3, "data": "2025-11-17", "texto": "Treinei sem cinta. Esqueci-me dela em casa, por isso neste treino não ficou registado pulso nenhum.",
+   "nota": "A mesma contradição, reforçada."}
+]

@@ -1,0 +1,28 @@
+# Resposta certa: ritmo (s/500 m) e potência (W) de cada sessão de 22 de novembro de 2025.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?ritmo_s500 ?potencia_w
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER (?data >= "2025-11-22T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-11-23T00:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    BIND(500 * ?duracao / ?distancia AS ?ritmo_s500)
+    BIND(2.8 / ((?duracao / ?distancia) * (?duracao / ?distancia) * (?duracao / ?distancia)) AS ?potencia_w)
+}

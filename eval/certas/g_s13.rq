@@ -1,0 +1,32 @@
+# Resposta certa (pergunta gerada): ritmo_s de cada série do treino de séries de 22/02/2025 (08:27).
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?ordem ?ritmo_s
+WHERE {
+    {
+        ?sessao a remo:SessaoIntervalos;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2025-02-22T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-02-23T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    BIND(500 * ?duracao / ?distancia AS ?ritmo_s)
+}
+ORDER BY ?ordem

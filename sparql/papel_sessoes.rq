@@ -1,0 +1,12 @@
+# Papel de cada sessão no treino do dia (aquecimento, trabalho principal, suplemento),
+# quando o atleta o confirmou.
+# Parâmetros: ?atleta
+# Usada em: conflitos (src/conflitos.py)
+
+PREFIX remo: <http://example.org/remo#>
+
+SELECT ?sessao ?papel
+WHERE {
+    ?sessao remo:realizadaPor ?atleta;
+        remo:papelNoTreino ?papel.
+}

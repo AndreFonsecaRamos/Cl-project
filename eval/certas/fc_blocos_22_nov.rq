@@ -1,0 +1,26 @@
+# Resposta certa: FC média de cada bloco de 35 min de 22 de novembro de 2025, sem o aquecimento.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?fc_media_bpm
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER (?data >= "2025-11-22T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-11-23T00:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao_s.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS && ?duracao_s >= 1800)
+    }
+    {
+        ?obs_fc sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_fc;
+            sosa:hasSimpleResult ?fc_media_bpm.
+        FILTER (?grandeza_fc = remo:fcMedia)
+    }
+}

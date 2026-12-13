@@ -1,0 +1,1066 @@
+{
+  "nota": "Perguntas geradas a partir do grafo por eval/gerar_perguntas_kg.py (semente 2026), com a resposta certa por SPARQL (eval/certas/g_*.rq). Fora das datas proibidas e dos dias das outras perguntas. Tolerâncias do atleta.",
+  "tolerancias": {
+    "fc": 1,
+    "ritmo": 0.1,
+    "duracao": 1,
+    "potencia": 0.5,
+    "distancia": 0,
+    "contagem": 0
+  },
+  "perguntas": [
+    {
+      "id": "g_f01",
+      "pergunta": "Com que drag factor remei no treino de ontem?",
+      "hoje": "2026-02-26",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f01",
+      "grandezas": {
+        "drag_factor": "contagem"
+      },
+      "nota": "Registo de 25/02/2026, acabou às 18:55 (Concept2 113371810), o único desse dia.",
+      "valores_certos": {
+        "drag_factor": [
+          121.0
+        ]
+      }
+    },
+    {
+      "id": "g_f02",
+      "pergunta": "Quantas calorias gastei no treino de ontem?",
+      "hoje": "2024-12-19",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f02",
+      "grandezas": {
+        "calorias": "contagem"
+      },
+      "nota": "Registo de 18/12/2024, acabou às 18:48 (Concept2 95494874), o único desse dia.",
+      "valores_certos": {
+        "calorias": [
+          451.0
+        ]
+      }
+    },
+    {
+      "id": "g_f03",
+      "pergunta": "Quantas remadas dei no treino de 12/11/2025?",
+      "hoje": "2025-11-24",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f03",
+      "grandezas": {
+        "remadas": "contagem"
+      },
+      "nota": "Registo de 12/11/2025, acabou às 15:18 (Concept2 108339855), o único desse dia.",
+      "valores_certos": {
+        "remadas": [
+          411.0
+        ]
+      }
+    },
+    {
+      "id": "g_f04",
+      "pergunta": "Qual foi a minha FC média no treino de ontem?",
+      "hoje": "2024-12-04",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f04",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Registo de 03/12/2024, acabou às 18:31 (Concept2 94794551), o único desse dia.",
+      "valores_certos": {
+        "fc_media": [
+          144.0
+        ]
+      }
+    },
+    {
+      "id": "g_f05",
+      "pergunta": "A que voga média remei no treino de ontem?",
+      "hoje": "2026-04-25",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f05",
+      "grandezas": {
+        "voga": "contagem"
+      },
+      "nota": "Registo de 24/04/2026, acabou às 17:38 (Concept2 115777521), o único desse dia.",
+      "valores_certos": {
+        "voga": [
+          19.0
+        ]
+      }
+    },
+    {
+      "id": "g_f06",
+      "pergunta": "Que drag factor tinha o ergo no treino de 15/08/2025?",
+      "hoje": "2025-08-19",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f06",
+      "grandezas": {
+        "drag_factor": "contagem"
+      },
+      "nota": "Registo de 15/08/2025, acabou às 20:10 (Concept2 105131482), o único desse dia.",
+      "valores_certos": {
+        "drag_factor": [
+          116.0
+        ]
+      }
+    },
+    {
+      "id": "g_f07",
+      "pergunta": "Quantas calorias marcou o monitor no treino de ontem?",
+      "hoje": "2025-11-30",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f07",
+      "grandezas": {
+        "calorias": "contagem"
+      },
+      "nota": "Registo de 29/11/2025, acabou às 10:57 (Concept2 109028864), o único desse dia.",
+      "valores_certos": {
+        "calorias": [
+          431.0
+        ]
+      }
+    },
+    {
+      "id": "g_f08",
+      "pergunta": "Quantas remadas fiz no treino de ontem?",
+      "hoje": "2025-10-30",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f08",
+      "grandezas": {
+        "remadas": "contagem"
+      },
+      "nota": "Registo de 29/10/2025, acabou às 18:38 (Concept2 107792366), o único desse dia.",
+      "valores_certos": {
+        "remadas": [
+          410.0
+        ]
+      }
+    },
+    {
+      "id": "g_f09",
+      "pergunta": "Que pulso médio fiz no registo de 28/01/2026 que acabou às 12:16?",
+      "hoje": "2026-02-16",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f09",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Registo de 28/01/2026, acabou às 12:16 (Concept2 111982648).",
+      "valores_certos": {
+        "fc_media": [
+          141.0
+        ]
+      }
+    },
+    {
+      "id": "g_f10",
+      "pergunta": "Qual foi a voga média no treino de ontem?",
+      "hoje": "2025-12-11",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f10",
+      "grandezas": {
+        "voga": "contagem"
+      },
+      "nota": "Registo de 10/12/2025, acabou às 18:33 (Concept2 109598334), o único desse dia.",
+      "valores_certos": {
+        "voga": [
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "g_f11",
+      "pergunta": "Com que drag factor remei no treino de ontem?",
+      "hoje": "2025-02-02",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f11",
+      "grandezas": {
+        "drag_factor": "contagem"
+      },
+      "nota": "Registo de 01/02/2025, acabou às 11:30 (Concept2 97632254), o único desse dia.",
+      "valores_certos": {
+        "drag_factor": [
+          116.0
+        ]
+      }
+    },
+    {
+      "id": "g_f12",
+      "pergunta": "Quantas calorias gastei no treino de 08/01/2025?",
+      "hoje": "2025-01-27",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f12",
+      "grandezas": {
+        "calorias": "contagem"
+      },
+      "nota": "Registo de 08/01/2025, acabou às 18:14 (Concept2 96385360), o único desse dia.",
+      "valores_certos": {
+        "calorias": [
+          969.0
+        ]
+      }
+    },
+    {
+      "id": "g_f13",
+      "pergunta": "Quantas remadas dei no treino de ontem?",
+      "hoje": "2026-01-22",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f13",
+      "grandezas": {
+        "remadas": "contagem"
+      },
+      "nota": "Registo de 21/01/2026, acabou às 18:40 (Concept2 111630511), o único desse dia.",
+      "valores_certos": {
+        "remadas": [
+          226.0
+        ]
+      }
+    },
+    {
+      "id": "g_f14",
+      "pergunta": "Qual foi a minha FC média no registo de ontem que acabou às 17:26?",
+      "hoje": "2025-01-16",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f14",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Registo de 15/01/2025, acabou às 17:26 (Concept2 96768614).",
+      "valores_certos": {
+        "fc_media": [
+          157.0
+        ]
+      }
+    },
+    {
+      "id": "g_f15",
+      "pergunta": "A que voga média remei no registo de 06/01/2025 que acabou às 19:03?",
+      "hoje": "2025-01-17",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "g_f15",
+      "grandezas": {
+        "voga": "contagem"
+      },
+      "nota": "Registo de 06/01/2025, acabou às 19:03 (Concept2 96271482).",
+      "valores_certos": {
+        "voga": [
+          21.0
+        ]
+      }
+    },
+    {
+      "id": "g_v01",
+      "pergunta": "Quantos metros remei ontem, juntando todos os registos?",
+      "hoje": "2025-01-16",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v01",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Somar os 3 registos de 15/01/2025 (17:26, 17:38, 17:50); sem os metros e o tempo dos descansos.",
+      "valores_certos": {
+        "metros": [
+          8008.0
+        ]
+      }
+    },
+    {
+      "id": "g_v02",
+      "pergunta": "Quanto tempo estive a remar ontem, sem contar os descansos, juntando todos os registos?",
+      "hoje": "2025-01-07",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v02",
+      "grandezas": {
+        "duracao_s": "duracao"
+      },
+      "nota": "Somar os 3 registos de 06/01/2025 (19:03, 19:27, 19:34); sem os metros e o tempo dos descansos.",
+      "valores_certos": {
+        "duracao_s": [
+          1369.3
+        ]
+      }
+    },
+    {
+      "id": "g_v03",
+      "pergunta": "Somando tudo o que fiz ontem no ergo, quantos metros foram?",
+      "hoje": "2024-12-29",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v03",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Somar os 2 registos de 28/12/2024 (12:28, 13:07); sem os metros e o tempo dos descansos.",
+      "valores_certos": {
+        "metros": [
+          9869.0
+        ]
+      }
+    },
+    {
+      "id": "g_v04",
+      "pergunta": "Quanto tempo estive a remar ontem, sem contar os descansos, juntando todos os registos?",
+      "hoje": "2026-01-06",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v04",
+      "grandezas": {
+        "duracao_s": "duracao"
+      },
+      "nota": "Somar os 3 registos de 05/01/2026 (18:53, 19:21, 19:44); sem os metros e o tempo dos descansos.",
+      "valores_certos": {
+        "duracao_s": [
+          3602.4
+        ]
+      }
+    },
+    {
+      "id": "g_v05",
+      "pergunta": "Somando tudo o que fiz ontem no ergo, quantos metros foram?",
+      "hoje": "2026-01-29",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v05",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Somar os 2 registos de 28/01/2026 (12:16, 20:09); sem os metros e o tempo dos descansos.",
+      "valores_certos": {
+        "metros": [
+          13323.0
+        ]
+      }
+    },
+    {
+      "id": "g_v06",
+      "pergunta": "Quanto tempo estive a remar ontem, sem contar os descansos, juntando todos os registos?",
+      "hoje": "2025-08-04",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v06",
+      "grandezas": {
+        "duracao_s": "duracao"
+      },
+      "nota": "Somar os 3 registos de 03/08/2025 (20:28, 20:55, 21:10); sem os metros e o tempo dos descansos.",
+      "valores_certos": {
+        "duracao_s": [
+          2993.8
+        ]
+      }
+    },
+    {
+      "id": "g_v07",
+      "pergunta": "Somando tudo o que fiz ontem no ergo, quantos metros foram?",
+      "hoje": "2025-03-20",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v07",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Somar os 2 registos de 19/03/2025 (18:54, 19:40); sem os metros e o tempo dos descansos.",
+      "valores_certos": {
+        "metros": [
+          10450.0
+        ]
+      }
+    },
+    {
+      "id": "g_v08",
+      "pergunta": "Quantos metros remei na semana de 03/02/2025 a 09/02/2025?",
+      "hoje": "2025-02-18",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v08",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "5 registos entre 03/02/2025 e 09/02/2025, dias de Lisboa inclusivos; metros sem os descansos.",
+      "valores_certos": {
+        "metros": [
+          39049.0
+        ]
+      }
+    },
+    {
+      "id": "g_v09",
+      "pergunta": "Quantos metros remei na semana de 29/12/2025 a 04/01/2026?",
+      "hoje": "2026-01-09",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v09",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "3 registos entre 29/12/2025 e 04/01/2026, dias de Lisboa inclusivos; metros sem os descansos.",
+      "valores_certos": {
+        "metros": [
+          9527.0
+        ]
+      }
+    },
+    {
+      "id": "g_v10",
+      "pergunta": "Quantos registos de ergómetro tenho entre 02/12/2024 e 08/12/2024?",
+      "hoje": "2024-12-15",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v10",
+      "grandezas": {
+        "registos": "contagem"
+      },
+      "nota": "3 registos entre 02/12/2024 e 08/12/2024, dias de Lisboa inclusivos.",
+      "valores_certos": {
+        "registos": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "g_v11",
+      "pergunta": "Quantos metros remei na semana de 25/11/2024 a 01/12/2024?",
+      "hoje": "2024-12-11",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v11",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "3 registos entre 25/11/2024 e 01/12/2024, dias de Lisboa inclusivos; metros sem os descansos.",
+      "valores_certos": {
+        "metros": [
+          11304.0
+        ]
+      }
+    },
+    {
+      "id": "g_v12",
+      "pergunta": "Quantos metros remei na semana de 10/11/2025 a 16/11/2025?",
+      "hoje": "2025-11-24",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v12",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "3 registos entre 10/11/2025 e 16/11/2025, dias de Lisboa inclusivos; metros sem os descansos.",
+      "valores_certos": {
+        "metros": [
+          23592.0
+        ]
+      }
+    },
+    {
+      "id": "g_v13",
+      "pergunta": "Quantos registos de ergómetro tenho entre 06/01/2025 e 12/01/2025?",
+      "hoje": "2025-01-21",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v13",
+      "grandezas": {
+        "registos": "contagem"
+      },
+      "nota": "8 registos entre 06/01/2025 e 12/01/2025, dias de Lisboa inclusivos.",
+      "valores_certos": {
+        "registos": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "g_v14",
+      "pergunta": "Quantos metros remei na semana de 16/12/2024 a 22/12/2024?",
+      "hoje": "2024-12-31",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v14",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "3 registos entre 16/12/2024 e 22/12/2024, dias de Lisboa inclusivos; metros sem os descansos.",
+      "valores_certos": {
+        "metros": [
+          28258.0
+        ]
+      }
+    },
+    {
+      "id": "g_v15",
+      "pergunta": "Quanto tempo estive a remar ontem, sem contar os descansos, juntando todos os registos?",
+      "hoje": "2025-01-12",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "g_v15",
+      "grandezas": {
+        "duracao_s": "duracao"
+      },
+      "nota": "Somar os 4 registos de 11/01/2025 (09:49, 09:55, 10:06, 10:17); sem os metros e o tempo dos descansos.",
+      "valores_certos": {
+        "duracao_s": [
+          1043.2
+        ]
+      }
+    },
+    {
+      "id": "g_s01",
+      "pergunta": "Qual foi o ritmo de cada série no treino de séries de ontem?",
+      "hoje": "2025-02-02",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s01",
+      "grandezas": {
+        "ritmo_s": "ritmo"
+      },
+      "nota": "Treino de séries de 01/02/2025, acabou às 11:30 (Concept2 97632254), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "ritmo_s": [
+          122.5,
+          120.12
+        ]
+      }
+    },
+    {
+      "id": "g_s02",
+      "pergunta": "Quantos metros fiz em cada série ontem?",
+      "hoje": "2025-02-02",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s02",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Treino de séries de 01/02/2025, acabou às 11:30 (Concept2 97632254), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "metros": [
+          9796.0,
+          9990.0
+        ]
+      }
+    },
+    {
+      "id": "g_s03",
+      "pergunta": "Qual foi a FC média de cada série no treino de ontem?",
+      "hoje": "2025-02-02",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s03",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Treino de séries de 01/02/2025, acabou às 11:30 (Concept2 97632254), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "fc_media": [
+          156.0,
+          168.0
+        ]
+      }
+    },
+    {
+      "id": "g_s04",
+      "pergunta": "Que potência média fiz em cada série ontem?",
+      "hoje": "2025-01-09",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s04",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Treino de séries de 08/01/2025, acabou às 18:14 (Concept2 96385360), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "potencia_w": [
+          193.45,
+          195.9
+        ]
+      }
+    },
+    {
+      "id": "g_s05",
+      "pergunta": "Qual foi o ritmo de cada série no treino de séries de ontem?",
+      "hoje": "2025-01-09",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s05",
+      "grandezas": {
+        "ritmo_s": "ritmo"
+      },
+      "nota": "Treino de séries de 08/01/2025, acabou às 18:14 (Concept2 96385360), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "ritmo_s": [
+          121.85,
+          121.34
+        ]
+      }
+    },
+    {
+      "id": "g_s06",
+      "pergunta": "Quantos metros fiz em cada série ontem?",
+      "hoje": "2025-01-09",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s06",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Treino de séries de 08/01/2025, acabou às 18:14 (Concept2 96385360), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "metros": [
+          7386.0,
+          7417.0
+        ]
+      }
+    },
+    {
+      "id": "g_s07",
+      "pergunta": "Qual foi a FC média de cada série no treino de ontem?",
+      "hoje": "2025-03-20",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s07",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Treino de séries de 19/03/2025, acabou às 19:40 (Concept2 99647556), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "fc_media": [
+          160.0,
+          169.0
+        ]
+      }
+    },
+    {
+      "id": "g_s08",
+      "pergunta": "Que potência média fiz em cada série ontem?",
+      "hoje": "2025-03-20",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s08",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Treino de séries de 19/03/2025, acabou às 19:40 (Concept2 99647556), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "potencia_w": [
+          199.16,
+          196.17
+        ]
+      }
+    },
+    {
+      "id": "g_s09",
+      "pergunta": "Qual foi o ritmo de cada série no treino de séries de ontem?",
+      "hoje": "2025-03-20",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s09",
+      "grandezas": {
+        "ritmo_s": "ritmo"
+      },
+      "nota": "Treino de séries de 19/03/2025, acabou às 19:40 (Concept2 99647556), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "ritmo_s": [
+          120.68,
+          121.29
+        ]
+      }
+    },
+    {
+      "id": "g_s10",
+      "pergunta": "Quantos metros fiz em cada série ontem?",
+      "hoje": "2024-12-29",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s10",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Treino de séries de 28/12/2024, acabou às 13:07 (Concept2 95860742), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "metros": [
+          3942.0,
+          3922.0
+        ]
+      }
+    },
+    {
+      "id": "g_s11",
+      "pergunta": "Qual foi a FC média de cada série no treino de ontem?",
+      "hoje": "2024-12-29",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s11",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Treino de séries de 28/12/2024, acabou às 13:07 (Concept2 95860742), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "fc_media": [
+          165.0,
+          161.0
+        ]
+      }
+    },
+    {
+      "id": "g_s12",
+      "pergunta": "Que potência média fiz em cada série ontem?",
+      "hoje": "2024-12-29",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s12",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Treino de séries de 28/12/2024, acabou às 13:07 (Concept2 95860742), 2 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "potencia_w": [
+          235.28,
+          231.71
+        ]
+      }
+    },
+    {
+      "id": "g_s13",
+      "pergunta": "Qual foi o ritmo de cada série no treino de séries de ontem?",
+      "hoje": "2025-02-23",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s13",
+      "grandezas": {
+        "ritmo_s": "ritmo"
+      },
+      "nota": "Treino de séries de 22/02/2025, acabou às 08:27 (Concept2 98563457), 3 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "ritmo_s": [
+          111.94,
+          112.06,
+          112.0
+        ]
+      }
+    },
+    {
+      "id": "g_s14",
+      "pergunta": "Quantos metros fiz em cada série ontem?",
+      "hoje": "2025-02-23",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s14",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Treino de séries de 22/02/2025, acabou às 08:27 (Concept2 98563457), 3 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "metros": [
+          1876.0,
+          1874.0,
+          1875.0
+        ]
+      }
+    },
+    {
+      "id": "g_s15",
+      "pergunta": "Qual foi a FC média de cada série no treino de ontem?",
+      "hoje": "2025-02-23",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "g_s15",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Treino de séries de 22/02/2025, acabou às 08:27 (Concept2 98563457), 3 séries; o único treino de séries desse dia.",
+      "valores_certos": {
+        "fc_media": [
+          161.0,
+          156.0,
+          145.0
+        ]
+      }
+    },
+    {
+      "id": "g_c01",
+      "pergunta": "Em qual remei a um ritmo médio mais rápido: no registo de 28/01/2026 que acabou às 12:16 ou no treino de 29/11/2025?",
+      "hoje": "2026-02-04",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c01",
+      "grandezas": {
+        "ritmo_s": "ritmo"
+      },
+      "nota": "Registos de 29/11/2025 às 10:57 e de 28/01/2026 às 12:16. Resposta: o de 29/11/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "ritmo_s": [
+          128.44,
+          130.26
+        ]
+      }
+    },
+    {
+      "id": "g_c02",
+      "pergunta": "Fiz mais metros no registo de 05/01/2026 que acabou às 18:53 ou no treino de 12/11/2025?",
+      "hoje": "2026-01-06",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c02",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Registos de 12/11/2025 às 15:18 e de 05/01/2026 às 18:53. Resposta: o de 12/11/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "metros": [
+          5322.0,
+          4821.0
+        ]
+      }
+    },
+    {
+      "id": "g_c03",
+      "pergunta": "Onde tive mais potência média: no registo de 03/08/2025 que acabou às 20:55 ou no registo de 22/02/2025 que acabou às 07:52?",
+      "hoje": "2025-08-14",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c03",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Registos de 22/02/2025 às 07:52 e de 03/08/2025 às 20:55. Resposta: o de 03/08/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "potencia_w": [
+          166.72,
+          174.57
+        ]
+      }
+    },
+    {
+      "id": "g_c04",
+      "pergunta": "Em qual tive a FC média mais alta: no treino de 18/12/2024 ou no registo de 28/01/2026 que acabou às 12:16?",
+      "hoje": "2026-02-10",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c04",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Registos de 18/12/2024 às 18:48 e de 28/01/2026 às 12:16. Resposta: o de 18/12/2024. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "fc_media": [
+          162.0,
+          141.0
+        ]
+      }
+    },
+    {
+      "id": "g_c05",
+      "pergunta": "Em qual remei a um ritmo médio mais rápido: no treino de 21/01/2026 ou no registo de 28/12/2024 que acabou às 12:28?",
+      "hoje": "2026-01-22",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c05",
+      "grandezas": {
+        "ritmo_s": "ritmo"
+      },
+      "nota": "Registos de 28/12/2024 às 12:28 e de 21/01/2026 às 18:40. Resposta: o de 28/12/2024. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "ritmo_s": [
+          128.34,
+          140.38
+        ]
+      }
+    },
+    {
+      "id": "g_c06",
+      "pergunta": "Fiz mais metros no registo de 04/08/2025 que acabou às 12:14 ou no registo de 15/01/2025 que acabou às 17:26?",
+      "hoje": "2025-08-10",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c06",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Registos de 15/01/2025 às 17:26 e de 04/08/2025 às 12:14. Resposta: o de 04/08/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "metros": [
+          4008.0,
+          4759.0
+        ]
+      }
+    },
+    {
+      "id": "g_c07",
+      "pergunta": "Onde tive mais potência média: no registo de 04/08/2025 que acabou às 12:29 ou no registo de 06/01/2025 que acabou às 19:03?",
+      "hoje": "2025-08-12",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c07",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Registos de 06/01/2025 às 19:03 e de 04/08/2025 às 12:29. Resposta: o de 06/01/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "potencia_w": [
+          178.18,
+          173.53
+        ]
+      }
+    },
+    {
+      "id": "g_c08",
+      "pergunta": "Em qual tive a FC média mais alta: no registo de 05/01/2026 que acabou às 19:21 ou no treino de 24/04/2026?",
+      "hoje": "2026-04-26",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c08",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Registos de 05/01/2026 às 19:21 e de 24/04/2026 às 17:38. Resposta: o de 05/01/2026. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "fc_media": [
+          154.0,
+          146.0
+        ]
+      }
+    },
+    {
+      "id": "g_c09",
+      "pergunta": "Em qual remei a um ritmo médio mais rápido: no treino de 10/12/2025 ou no registo de 05/01/2026 que acabou às 18:53?",
+      "hoje": "2026-01-13",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c09",
+      "grandezas": {
+        "ritmo_s": "ritmo"
+      },
+      "nota": "Registos de 10/12/2025 às 18:33 e de 05/01/2026 às 18:53. Resposta: o de 10/12/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "ritmo_s": [
+          112.59,
+          124.51
+        ]
+      }
+    },
+    {
+      "id": "g_c10",
+      "pergunta": "Fiz mais metros no treino de 25/02/2026 ou no treino de 29/11/2025?",
+      "hoje": "2026-03-10",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c10",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Registos de 29/11/2025 às 10:57 e de 25/02/2026 às 18:55. Resposta: o de 29/11/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "metros": [
+          7015.0,
+          5361.0
+        ]
+      }
+    },
+    {
+      "id": "g_c11",
+      "pergunta": "Onde tive mais potência média: no treino de 12/11/2025 ou no registo de 05/01/2026 que acabou às 19:44?",
+      "hoje": "2026-01-15",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c11",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Registos de 12/11/2025 às 15:18 e de 05/01/2026 às 19:44. Resposta: o de 12/11/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "potencia_w": [
+          244.25,
+          182.89
+        ]
+      }
+    },
+    {
+      "id": "g_c12",
+      "pergunta": "Em qual tive a FC média mais alta: no treino de 24/04/2026 ou no registo de 22/02/2025 que acabou às 07:52?",
+      "hoje": "2026-05-01",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c12",
+      "grandezas": {
+        "fc_media": "fc"
+      },
+      "nota": "Registos de 22/02/2025 às 07:52 e de 24/04/2026 às 17:38. Resposta: o de 22/02/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "fc_media": [
+          148.0,
+          146.0
+        ]
+      }
+    },
+    {
+      "id": "g_c13",
+      "pergunta": "Em qual remei a um ritmo médio mais rápido: no treino de 21/01/2026 ou no registo de 22/02/2025 que acabou às 08:38?",
+      "hoje": "2026-01-29",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c13",
+      "grandezas": {
+        "ritmo_s": "ritmo"
+      },
+      "nota": "Registos de 22/02/2025 às 08:38 e de 21/01/2026 às 18:40. Resposta: o de 22/02/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "ritmo_s": [
+          136.47,
+          140.38
+        ]
+      }
+    },
+    {
+      "id": "g_c14",
+      "pergunta": "Fiz mais metros no registo de 04/08/2025 que acabou às 12:29 ou no registo de 03/08/2025 que acabou às 20:28?",
+      "hoje": "2025-08-15",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c14",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Registos de 03/08/2025 às 20:28 e de 04/08/2025 às 12:29. Resposta: o de 03/08/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "metros": [
+          3867.0,
+          2991.0
+        ]
+      }
+    },
+    {
+      "id": "g_c15",
+      "pergunta": "Onde tive mais potência média: no treino de 10/12/2025 ou no treino de 29/10/2025?",
+      "hoje": "2025-12-19",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "g_c15",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Registos de 29/10/2025 às 18:38 e de 10/12/2025 às 18:33. Resposta: o de 10/12/2025. A correção automática só confirma os dois valores; o sentido revê-se à mão.",
+      "valores_certos": {
+        "potencia_w": [
+          241.92,
+          245.22
+        ]
+      }
+    }
+  ]
+}

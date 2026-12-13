@@ -1,0 +1,21 @@
+# Resposta certa: duração ativa das séries do treino de 27 de dezembro de 2024, sem descansos.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (SUM(?d) AS ?duracao_s)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?intervalo.
+        FILTER (?data >= "2024-12-27T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-28T00:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs sosa:hasFeatureOfInterest ?intervalo;
+            sosa:observedProperty ?grandeza;
+            sosa:hasSimpleResult ?d.
+        FILTER (?grandeza = remo:duracaoAtivaS)
+    }
+}

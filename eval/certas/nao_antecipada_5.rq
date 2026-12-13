@@ -1,0 +1,20 @@
+# Resposta certa (pergunta final nao_antecipada_5): Diferença de calorias entre as duas sessões de 27/12/2025.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ((MAX(?calorias) - MIN(?calorias)) AS ?diferenca_cal)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER ((?data >= "2025-12-27T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-12-28T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_calorias sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_calorias;
+            sosa:hasSimpleResult ?calorias.
+        FILTER (?grandeza_calorias = remo:caloriasTotais)
+    }
+}

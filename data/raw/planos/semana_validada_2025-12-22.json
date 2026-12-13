@@ -1,0 +1,132 @@
+{
+  "versao": 1,
+  "semana": {
+    "inicio": "2025-12-22",
+    "fim": "2025-12-28",
+    "fuso_horario": "Europe/Lisbon"
+  },
+  "atleta": "atleta_A",
+  "linha_tabela_confirmada": "Atleta",
+  "validacao": "Transcrição a partir da imagem do PDF, só dos dias com relato do atleta; validada pelo atleta a 2026-12-07, com as incertezas nas pendências",
+  "convencoes": {
+    "descanso": "Parado, salvo indicação explícita contrária.",
+    "forca": "Se prevista, assumir realizada por indicação geral do atleta; não é observação Concept2.",
+    "alternativas": "Modalidades separadas por // são alternativas, não volumes a somar.",
+    "potencia": "2.8 / (tempo_s / distancia_m)^3; calculada pelo ritmo médio, não medida diretamente.",
+    "ss": "Steady state; atleta identifica como UT2, aproximadamente 140–160 bpm, sem impor limites formais.",
+    "zonas": "Não atribuir zona fisiológica automaticamente a partir da tabela de watts por cadência."
+  },
+  "tabela_em_vigor": {
+    "ficheiro": "plano2/Zonas treino 2025-12-23.jpeg",
+    "data": "2025-12-23",
+    "linha": "Atleta",
+    "alvos_w_por_cadencia_rpm": {
+      "18": 210,
+      "20": 225,
+      "22": 235,
+      "24": 258,
+      "26": 270,
+      "28": 285,
+      "30": 300,
+      "32": "310+"
+    },
+    "nota_original": "Séries curtas até cerca de 10–15 W mais rápido; séries longas até cerca de 10–15 W mais lento.",
+    "nota_validacao": "V32 transcrito como na tabela, com o sinal «+». A tabela tem também outra linha parecida; o atleta confirmou qual é a sua."
+  },
+  "dias": [
+    {
+      "data": "2025-12-22",
+      "tabela_em_vigor": {
+        "ficheiro": "plano2/Zonas treino 2025-11-14.jpeg",
+        "data": "2025-11-14",
+        "linha": "Atleta",
+        "alvos_w_por_cadencia_rpm": {
+          "18": 205,
+          "20": 225,
+          "22": 235,
+          "24": 248,
+          "26": 258,
+          "28": 268,
+          "30": 278,
+          "32": 290
+        },
+        "nota_original": "Séries curtas até cerca de 10–15 W mais rápido; séries longas até cerca de 10–15 W mais lento.",
+        "nota_validacao": "V32 aparece como 275 W na imagem, abaixo de V30; o atleta corrigiu para 290 W a 12/12/2026 (erro de ajuste), como no YAML. Não foi definido quando aplicar o ajuste de séries curtas/longas."
+      },
+      "prescrito": {
+        "fonte": "plano2/Plano de treino  Jun e Sen Dezembro  25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "80' SS V20 inc 4x 1K @ V30. 2. Treino de força.",
+        "forca_prevista": true,
+        "modalidade": "agua",
+        "duracao_s": 4800,
+        "intensidade": "SS",
+        "repeticoes": 4,
+        "segmentos": [
+          {
+            "distancia_m": 1000,
+            "cadencia_rpm": 30
+          }
+        ],
+        "nota": "Planeado para água (confirmado pelo atleta). Os 4x1K a V30 estão incluídos nos 80' SS a V20. O plano não indica onde ficam os 4x1K nos 80', nem o descanso entre eles: descanso_entre_series_s fica de fora."
+      }
+    },
+    {
+      "data": "2025-12-23",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino  Jun e Sen Dezembro  25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "1. Água 3x 3K @ V22 / Erg 3x 3K V22 int 3'. 2. Treino de força.",
+        "forca_prevista": true,
+        "opcao_ergo": {
+          "repeticoes": 3,
+          "segmentos": [
+            {
+              "distancia_m": 3000,
+              "cadencia_rpm": 22
+            }
+          ],
+          "descanso_entre_series_s": 180
+        },
+        "nota": "Água e ergo separados por «/» (não «//»); lidos como alternativas."
+      }
+    },
+    {
+      "data": "2025-12-26",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino  Jun e Sen Dezembro  25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Água - 15K inc 2x 8x 1' @ V32 int 1' // erg 3K V20 + 2x 8x 1' @V32 int 1'",
+        "opcao_ergo": {
+          "blocos": 2,
+          "repeticoes": 8,
+          "segmentos": [
+            {
+              "duracao_s": 60,
+              "cadencia_rpm": 32
+            }
+          ],
+          "descanso_entre_series_s": 60
+        },
+        "nota": "Dois blocos de 8x1' (repeticoes é por bloco). Os 3K a V20 iniciais eram o aquecimento (confirmado pelo atleta) e ficam só na descrição. O plano não indica o descanso entre os dois blocos: descanso_entre_blocos_s fica de fora."
+      }
+    },
+    {
+      "data": "2025-12-27",
+      "prescrito": {
+        "fonte": "plano2/Plano de treino  Jun e Sen Dezembro  25.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Água - 80' SS",
+        "modalidade": "agua",
+        "duracao_s": 4800,
+        "intensidade": "SS"
+      }
+    }
+  ],
+  "pendencias": [
+    "22/12: posição dos 4x1K nos 80' e descanso entre eles não indicados; o atleta não se recorda.",
+    "26/12: descanso entre os dois blocos de 8x1' não indicado; o atleta pensa que eram 5 min, sem certeza (não assumido).",
+    "26/12: os 3K a V20 de aquecimento só estão na descrição, enquanto o formato não os representar à parte."
+  ],
+  "modelo_id": "plano2"
+}

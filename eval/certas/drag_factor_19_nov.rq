@@ -1,0 +1,20 @@
+# Resposta certa: Drag factor do treino de 19/11/2025.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?drag_factor
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER (?data >= "2025-11-19T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-11-20T00:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs_drag sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_drag;
+            sosa:hasSimpleResult ?drag_factor.
+        FILTER (?grandeza_drag = remo:dragFactor)
+    }
+}

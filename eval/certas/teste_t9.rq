@@ -1,0 +1,30 @@
+# Resposta certa (pergunta de teste t9): Potência de cada série dos 4×45 s de 05/12/2024 e de 02/12/2024.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?data ?ordem ?potencia_w
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2024-12-05T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-06T00:00:00+00:00"^^xsd:dateTime) || (?data >= "2024-12-02T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-03T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    BIND(2.8 / ((?duracao / ?distancia) * (?duracao / ?distancia) * (?duracao / ?distancia)) AS ?potencia_w)
+}
+ORDER BY ?data ?ordem

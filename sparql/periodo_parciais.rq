@@ -1,0 +1,24 @@
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+SELECT ?sessao ?data ?ordem ?distancia ?cadencia
+WHERE {
+    ?sessao a remo:Sessao;
+        remo:realizadaPor ?atleta;
+        remo:dataInicio ?data;
+        remo:temParcial ?parcial.
+    ?parcial remo:ordemNoTreino ?ordem.
+    FILTER (?data >= ?inicio && ?data < ?fim)
+
+    OPTIONAL {
+        ?obsDistancia sosa:hasFeatureOfInterest ?parcial;
+            sosa:observedProperty remo:distancia;
+            sosa:hasSimpleResult ?distancia.
+    }
+    OPTIONAL {
+        ?obsCadencia sosa:hasFeatureOfInterest ?parcial;
+            sosa:observedProperty remo:cadenciaMedia;
+            sosa:hasSimpleResult ?cadencia.
+    }
+}
+ORDER BY ?data ?sessao ?ordem

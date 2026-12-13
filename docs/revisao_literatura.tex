@@ -1,0 +1,93 @@
+%%%% Revisão da Literatura — Knowledge and Language 2026/2027 (Fase 1)
+%%%% Formatação IJCAI-26 (ijcai26.sty + ijcai26_named.bst); estrutura sugerida pelo docente:
+%%%% introdução, discussão comparativa dos artigos em texto corrido (por temas) e conclusão.
+%%%% Compilar com pdfLaTeX + BibTeX.
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai26}
+
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+% Aspas portuguesas (« »).
+\newcommand{\aspas}[1]{\guillemotleft{}#1\guillemotright{}}
+% Nomes com hífen que não devem partir no fim da linha.
+\newcommand{\BYOKG}{\mbox{BYOKG-RAG}}
+\newcommand{\GRet}{\mbox{G-Retriever}}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2026.0)
+}
+
+\title{Raciocínio sobre Grafos de Conhecimento e Deteção de Conflitos em Treinadores Baseados em LLMs: Revisão da Literatura Aplicada ao Remo}
+
+\author{
+Autor 1 \and Autor 2
+\affiliations
+Departamento de Engenharia Informática, Universidade de Coimbra
+\emails
+\{autor1, autor2\}@example.org
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução}
+
+Os modelos de linguagem de grande dimensão (LLMs) começam a ser usados como treinadores, mas, quando um erro se traduz numa carga de treino excessiva, a plausibilidade não basta: cada prescrição deve poder ser verificada nos dados do atleta. O levantamento de \citeauthor{xu2026sports}~\shortcite{xu2026sports}, com 241 artigos sobre grandes modelos no desporto (2020--2025), evidencia três problemas: a investigação concentra-se em desportos populares (74 conjuntos de dados de futebol, sem qualquer menção ao remo); os planos de treino gerados são avaliados por sobreposição lexical (BLEU-4, METEOR, ROUGE-L), que não verifica se a prescrição está correta; e as alucinações, em que o modelo inventa eventos, atores ou relações causais, são um desafio central. Como direção futura, os autores apontam a fundamentação em conhecimento estruturado e o uso de ferramentas, como motores de regras.
+
+O remo em ergómetro presta-se a essa fundamentação: o monitor regista, remada a remada, o ritmo por 500\,m, a cadência e a potência (e, com cinta, a frequência cardíaca), e o plano de treino define zonas de intensidade e ritmos-alvo explícitos. Ambos podem ser representados num grafo de conhecimento (KG) em RDF/OWL, reutilizando o vocabulário SOSA do W3C para observações de sensores~\cite{janowicz2019sosa}, e consultados com SPARQL.
+
+Selecionámos trabalhos de 2024--2026 (ICLR, NeurIPS, ICML, ACL/NAACL/EMNLP, CHI e MLHC), privilegiando as referências sugeridas no enunciado. Na Secção~\ref{sec:discussao}, organizamo-los pelas três capacidades de que o treinador precisa: raciocinar sobre o KG, detetar e reconciliar conflitos entre fontes e decidir sob incerteza. Em cada uma, comparamos os problemas, os pressupostos, as fontes de conhecimento, os métodos, a avaliação, os resultados e as limitações, e dizemos o que retiramos para o projeto. A Secção~\ref{sec:conclusao} reúne as lacunas, a questão de investigação e a ligação à matéria.
+
+\section{Análise comparativa da literatura}\label{sec:discussao}
+
+\subsection{Raciocínio sobre grafos de conhecimento}\label{sec:kg}
+
+Para que cada prescrição possa ser verificada, os factos têm de vir do KG e não da memória do LLM. Como não há dados anotados de remo, interessam-nos sobretudo métodos que dispensam treino. Os métodos que ligam LLMs a KGs partilham uma formulação semelhante (responder a perguntas em linguagem natural com factos de um grafo, ou KGQA), mas diferem nos pressupostos sobre o grafo e as perguntas. O ToG~\cite{sun2024tog}, o PoG~\cite{chen2024pog} e o GCR~\cite{luo2025gcr} são avaliados em Freebase e Wikidata, com perguntas factuais de vários saltos sobre entidades públicas (CWQ, WebQSP, GrailQA), e o PoG assume que as entidades da pergunta já estão anotadas e ligadas ao grafo. O \GRet{}~\cite{he2024gretriever} alarga a tarefa a grafos com atributos textuais, e o KG$^2$RAG~\cite{zhu2025kg2rag} extrai com um LLM um KG a partir de documentos da Wikipédia (HotpotQA). Só o \BYOKG{}~\cite{mavromatis2025byokg} é avaliado em vários KGs de domínio com esquemas próprios, incluindo um temporal (CronQuestions), um médico e um empresarial, o cenário mais próximo do nosso. Nenhum usa um grafo pessoal e numérico, vindo de sensores.
+
+O que mais os distingue é a forma como o conhecimento do grafo chega ao LLM. No ToG, o LLM é um agente que faz uma pesquisa em feixe sobre o KG, escolhendo relações e entidades até julgar a informação suficiente; o PoG resolve a largura fixa e a impossibilidade de voltar atrás decompondo a pergunta em subobjetivos e acrescentando uma memória do subgrafo explorado e um passo de reflexão que decide quando retroceder. O GCR inverte a lógica: restringe a descodificação de um LLM leve aos caminhos que existem no KG, de modo que o raciocínio é fiel ao grafo por construção. O \GRet{} extrai um subgrafo relevante e codifica-o com uma rede neuronal de grafos (GNN), que entra no LLM como \emph{prompt} contínuo, enquanto o KG$^2$RAG usa o grafo apenas para expandir e organizar os blocos de texto recuperados por semelhança semântica. O \BYOKG{} combina estratégias: o LLM gera entidades, caminhos e consultas openCypher, que ferramentas próprias ligam ao grafo e executam. Os custos também diferem: ToG, PoG, KG$^2$RAG e \BYOKG{} dispensam treino, enquanto o GCR exige afinar o LLM com pares pergunta--caminho e o \GRet{} treina a GNN, o que pressupõe dados anotados, que não há no remo.
+
+A avaliação é semelhante: conjuntos públicos com respostas anotadas, sobretudo sobre o Freebase, e medidas da exatidão da resposta (Hits@1, a fração de perguntas cuja primeira resposta está certa, \emph{exact match} e F1); o KG$^2$RAG cria ainda uma variante do HotpotQA com entidades trocadas, para que a resposta não venha da memória do modelo. Nesses termos, usar melhor o grafo compensa: com GPT-4, o PoG obtém 75,0 Hits@1 no CWQ, contra 67,6 do ToG, com menos chamadas ao LLM; o KG$^2$RAG obtém um F1 de 0,663 no HotpotQA, contra 0,617 do RAG semântico. O \BYOKG{} mostra, porém, que a melhor estratégia depende do tipo de pergunta: no WebQSP, a exploração iterativa do grafo por um agente supera a geração direta de uma consulta pelo LLM (86,2\% contra 75,2\%), mas no KG empresarial, onde as perguntas pedem médias e outras agregações, a exploração obtém 3,4\%, contra 55,3\% da consulta direta e 64,9\% da combinação das estratégias; nas perguntas temporais, a combinação mais do que triplica o resultado do LLM isolado. Isto qualifica a crítica do ToG à tradução da pergunta numa consulta formal: a consulta direta perde nas perguntas de vários saltos, mas é indispensável nas agregações. Perguntas de treino como \aspas{qual foi o ritmo médio dos meus três últimos treinos UT2?} são agregações temporais.
+
+A fidelidade ao grafo, isto é, se o que a resposta afirma está de facto no KG, quase não é medida. O \GRet{} verifica manualmente, em 100 respostas, se os nós e as arestas citados existem (62\% de respostas totalmente válidas, contra 8\% de uma base que codifica o grafo inteiro num \emph{prompt} contínuo), e o GCR mede a fração de caminhos de raciocínio que existem no grafo (100\%, contra 48,1\% sem a restrição, no CWQ), mas ao nível do caminho e não das afirmações da resposta. Além disso, quando o grafo não basta, ToG e PoG completam a resposta com o conhecimento interno do LLM, e o próprio PoG aponta como limitação a pouca confiança do LLM quando decide se a informação recolhida é suficiente.
+
+Para o projeto, retiramos a exploração iterativa do grafo do PoG, a geração de consultas do \BYOKG{} para as agregações (em SPARQL, no nosso caso) e a forma de medir a fidelidade do GCR e do \GRet{}, os quais não adotamos como métodos por exigirem treino. Retiramos ainda duas \emph{baselines}: o RAG vetorial, que o KG$^2$RAG supera, e a consulta direta, avaliada no \BYOKG{}.
+
+\subsection{Deteção e reconciliação de conflitos}\label{sec:conflitos}
+
+O treinador tem de conciliar fontes que podem contradizer-se: a memória paramétrica do LLM, isto é, o que aprendeu no pré-treino (por exemplo, heurísticas genéricas de treino), o relato do atleta (\aspas{foi um treino leve}) e o registo objetivo (telemetria e regras do plano). Os trabalhos revistos tratam, no máximo, um destes pares. \citeauthor{li2025juice}~\shortcite{li2025juice} estudam o conflito entre memória e contexto e confirmam que, perante um contexto falso mas coerente, o modelo quase sempre abandona o que sabe: sem intervenção, o Gemma-2B só mantém a resposta certa em 0,2\% dos casos. Num treinador, isto sugere que um relato convincente pode sobrepor-se ao que o modelo sabe, pelo que o LLM não deve arbitrar os conflitos. O seu método, JUICE, intervém nas cabeças de atenção e sobe esse valor para 73,4\%, mas exige acesso às ativações do modelo, foi avaliado em factos simples, com conflitos sintéticos de três graus, e não deteta nem explica o conflito.
+
+\citeauthor{pugh2026discrepancies}~\shortcite{pugh2026discrepancies} tratam o conflito entre o relato do utilizador e um registo estruturado, num agente de \emph{coaching} de saúde: a memória extraída da conversa é reconciliada com o registo clínico (FHIR), e cada afirmação é classificada como acordo, contradição ou lacuna. O seu conjunto junta sessões reais e cenários sintéticos; nestes, detetam 84,4\% das discrepâncias, mas a deteção cai para 70,8\% quando o sistema recebe as memórias extraídas da conversa em vez das de referência, pelo que os componentes devem ser avaliados isoladamente e em cadeia. O GPTCoach~\cite{jorke2025gptcoach}, outro agente de \emph{coaching}, parte dos dados: dá ao LLM acesso a dados de sensores através de ferramentas e conduz a conversa segundo a entrevista motivacional; num estudo com 16 participantes, 98,1\% das suas respostas incluem perguntas ao utilizador, contra 20,0\% de um GPT-4 sem esta estrutura. Contudo, nem sempre traz os dados para o conselho, não confronta o relato com os registos e não impõe restrições formais ao que prescreve. Os três assumem que se sabe qual das fontes é fiável: no JUICE, a aplicação escolhe seguir a memória ou o contexto; em \citeauthor{pugh2026discrepancies}, o registo clínico é a referência; no GPTCoach, os dados dos sensores são usados tal como estão. No remo, também a telemetria falha (a frequência cardíaca, por exemplo, só existe em parte das sessões), pelo que nenhuma fonte é, à partida, a verdade.
+
+Para o projeto, retiramos de \citeauthor{pugh2026discrepancies} a classificação em acordo, contradição e lacuna, a avaliação isolada e em cadeia e a mistura de casos reais e sintéticos, e do JUICE os graus de conflito. Outra \emph{baseline}, um LLM com acesso aos dados mas sem KG, aproxima-se do GPTCoach.
+
+\subsection{Incerteza e decisão}\label{sec:incerteza}
+
+Como nenhuma fonte é fiável à partida, decidir quando responder exige estimar a incerteza, e os dois trabalhos revistos olham para ela de lados diferentes. \citeauthor{jiang2024graphunc}~\shortcite{jiang2024graphunc} medem, sem acesso ao interior do modelo, a incerteza de cada afirmação de uma resposta longa, a partir de um grafo entre as afirmações e várias respostas amostradas (medidas simples, como a concordância entre as respostas, ou autoconsistência, já são uma base forte), e usam-na para filtrar a resposta: manter só as afirmações fiáveis melhora a factualidade em 2 a 4\%. Para \citeauthor{bickfordsmith2025rethinking}~\shortcite{bickfordsmith2025rethinking}, uma medida genérica não basta: a incerteza deve decorrer da decisão em causa e da sua função de perda, o que a divisão entre incerteza aleatória e epistémica, por si só, não capta, e confiar nela exige avaliação externa, por exemplo com um sensor físico. Falta juntar as duas coisas: usar uma medida por afirmação, como a de \citeauthor{jiang2024graphunc}, para escolher entre responder, perguntar ou abster-se segundo o custo de cada erro.
+
+Para o projeto, isto traduz-se num treinador que, segundo a teoria da decisão, escolhe a ação de máxima utilidade esperada entre prescrever, consultar o KG, perguntar ao atleta ou suspender a prescrição, com uma perda assimétrica: prescrever carga a mais é pior do que ser conservador.
+
+\section{Conclusão}\label{sec:conclusao}
+
+Lidos em conjunto, estes trabalhos sugerem um caminho em três passos. Para que uma prescrição possa ser verificada, os factos têm de vir do KG e não da memória do LLM. Mas, num treinador, nem o relato do atleta nem a telemetria merecem confiança cega, por isso os conflitos entre eles têm de ser detetados e reconciliados. E, como nenhuma fonte é a verdade, o treinador tem de decidir sob incerteza se prescreve, pergunta ou suspende a prescrição. Cada passo foi estudado em separado e noutros cenários, o que deixa quatro lacunas. A primeira \textbf{(L1)} é que nenhum dos métodos de raciocínio sobre KGs foi avaliado num KG pessoal, temporal e numérico, construído a partir de telemetria, onde abundam as agregações em que explorar o grafo não chega. A segunda \textbf{(L2)} é que a fidelidade quase não é medida, e o ToG e o PoG recorrem à memória do LLM quando o grafo não basta, o que é inaceitável numa prescrição de carga. A terceira \textbf{(L3)} é que os conflitos foram estudados entre memória e contexto e entre relato e registo clínico, mas não entre o relato de um atleta, sensores que falham e regras formais de treino. A última \textbf{(L4)} é que, no desporto, o remo está ausente e a avaliação continua a assentar em n-gramas.
+
+Daí a pergunta do projeto. O treinador que propomos raciocina sobre um KG em RDF/OWL com a telemetria (SOSA) e as regras do plano de treino, e combina exploração iterativa do grafo, consultas SPARQL e reconciliação explícita de conflitos. Queremos saber se prescreve com mais exatidão e fidelidade, e deteta mais conflitos entre o atleta e os sensores, do que três alternativas mais simples: um LLM com os dados resumidos e o plano, mas sem KG; um RAG vetorial; e a tradução direta da pergunta numa consulta SPARQL. Para o testar, temos dados reais que nunca foram publicados, cerca de 800\,km de treinos em ergómetro de um dos autores, com os quais se constrói precisamente o KG pessoal e temporal que falta (L1). Como nos trabalhos revistos, os casos de avaliação serão gerados a partir do próprio grafo, com a resposta certa obtida por consulta, e completados com alguns relatos reais do atleta.
+
+O projeto apoia-se também diretamente na matéria. Do conhecimento estruturado, usa RDF, RDFS, OWL e SPARQL e reutiliza um vocabulário existente, o SOSA, mas num KG pessoal, e não nos KGs populares estudados nas aulas (Freebase, Wikidata). Do conhecimento incerto, usa a teoria da decisão, a calibração e a distinção entre incerteza aleatória e epistémica. Do PLN, vem a ideia de que comunicar com alguém é decidir, a cada passo, entre responder, perguntar, procurar informação ou abster-se, que é precisamente o que o treinador faz quando escolhe entre prescrever, perguntar ao atleta, consultar o KG ou suspender a prescrição.
+
+\paragraph{Uso de IA generativa.} Usámos um assistente de IA (Claude) na pesquisa, na verificação de referências e na redação e revisão do texto; os autores verificaram e respondem por todo o conteúdo.
+
+\bibliographystyle{ijcai26_named}
+\bibliography{referencias}
+
+\end{document}

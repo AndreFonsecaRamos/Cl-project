@@ -1,0 +1,22 @@
+# Resposta certa (pergunta gerada): soma de duracaoAtivaS dos 3 registos de 05/01/2026.
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (SUM(?duracaoAtivaS) AS ?duracao_s)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?data >= "2026-01-05T00:00:00+00:00"^^xsd:dateTime && ?data < "2026-01-06T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_duracaoAtivaS sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracaoAtivaS;
+            sosa:hasSimpleResult ?duracaoAtivaS.
+        FILTER (?grandeza_duracaoAtivaS = remo:duracaoAtivaS)
+    }
+}

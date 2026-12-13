@@ -1,0 +1,16 @@
+# Resposta certa (pergunta gerada): registos da semana de 02/12/2024 a 08/12/2024.
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(DISTINCT ?sessao) AS ?registos)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?data >= "2024-12-02T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-09T00:00:00+00:00"^^xsd:dateTime))
+    }
+}

@@ -1,0 +1,22 @@
+# Resposta certa (pergunta gerada): dragFactor do registo de 01/02/2025 (11:30).
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?drag_factor
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?data >= "2025-02-01T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-02-02T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_drag_factor sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_drag_factor;
+            sosa:hasSimpleResult ?drag_factor.
+        FILTER (?grandeza_drag_factor = remo:dragFactor)
+    }
+}

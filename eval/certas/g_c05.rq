@@ -1,0 +1,30 @@
+# Resposta certa (pergunta gerada): ritmo_s dos registos de 28/12/2024 e 21/01/2026.
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?data ?ritmo_s
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?fim >= "2024-12-28T12:28:00+00:00"^^xsd:dateTime && ?fim < "2024-12-28T12:29:00+00:00"^^xsd:dateTime) || (?data >= "2026-01-21T00:00:00+00:00"^^xsd:dateTime && ?data < "2026-01-22T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    BIND(500 * ?duracao / ?distancia AS ?ritmo_s)
+}
+ORDER BY ?data

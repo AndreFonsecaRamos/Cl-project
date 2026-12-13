@@ -1,0 +1,35 @@
+# Zonas de treino. TODOS os valores são provisórios: não vêm de nenhum plano.
+# Servem para a demo correr até o plano do clube estar formalizado.
+#
+# Cada zona é um intervalo em segundos acima do ritmo de 2 km do atleta:
+#     ritmo_2km + de  <=  ritmo da sessão  <  ritmo_2km + ate
+# Um número maior quer dizer mais devagar, por isso UT2 vem primeiro.
+# fc_max é o limite de FC média da sessão nessa zona (bpm).
+# O AN não tem limite de FC.
+
+apenas_demo: true  # Nunca aplicar aos dados reais sem autorização explícita --demo.
+
+atleta:
+  ritmo_2km: 110.0  # PROVISÓRIO — confirmar com o atleta
+
+zonas:
+  - nome: UT2
+    de: 18    # PROVISÓRIO — confirmar com o atleta
+    ate: 999  # sem limite: tudo o que for mais lento é UT2
+    fc_max: 140  # PROVISÓRIO — confirmar com o atleta
+  - nome: UT1
+    de: 12  # PROVISÓRIO — confirmar com o atleta
+    ate: 18  # PROVISÓRIO — confirmar com o atleta
+    fc_max: 155  # PROVISÓRIO — confirmar com o atleta
+  - nome: AT
+    de: 8  # PROVISÓRIO — confirmar com o atleta
+    ate: 12  # PROVISÓRIO — confirmar com o atleta
+    fc_max: 170  # PROVISÓRIO — confirmar com o atleta
+  - nome: TR
+    de: 3  # PROVISÓRIO — confirmar com o atleta
+    ate: 8  # PROVISÓRIO — confirmar com o atleta
+    fc_max: 185  # PROVISÓRIO — confirmar com o atleta
+  - nome: AN
+    de: -999  # sem limite: tudo o que for mais rápido é AN
+    ate: 3  # PROVISÓRIO — confirmar com o atleta
+    fc_max: null

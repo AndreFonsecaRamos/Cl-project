@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
+
+# macOS
+.DS_Store
+
+# Corridas da avaliação: só as finais vão para o git (git add -f)
+eval/resultados/
+
+# Resultados guardados pela demo (para quando o LLM falha ao vivo)
+demo/resultados/

@@ -1,0 +1,88 @@
+@prefix remo: <http://example.org/remo#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+remo:plano_atleta_A_2025-01-20 a remo:PlanoTreino ;
+    remo:dataPlaneada "2025-01-20"^^xsd:date ;
+    remo:descricao "Ergo Z6; act.comp ±4km; 1500m; 30’ bike <Z1 (só ATLs indoor). Outra prescrição do plano: Agua/ergo Z1-Z5; act.E1; 2x 30’’ i3’; (1’@30_5/11/17/23/29)." ;
+    remo:fonte "plano1/E.S.AAC 24_25 S01-S04_v.1.2.pdf" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:temOpcaoPlaneada remo:opcao_ergo_atleta_A_2025-01-20 .
+
+remo:plano_atleta_A_2025-01-22 a remo:PlanoTreino ;
+    remo:dataPlaneada "2025-01-22"^^xsd:date ;
+    remo:descricao "Agua/ergo Z1/Z2; act.E1; 3x 25’’ i3’; (18/20v)." ;
+    remo:fonte "plano1/E.S.AAC 24_25 S01-S04_v.1.2.pdf" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:temOpcaoPlaneada remo:opcao_ergo_atleta_A_2025-01-22 .
+
+remo:plano_atleta_A_2025-01-24 a remo:PlanoTreino ;
+    remo:dataPlaneada "2025-01-24"^^xsd:date ;
+    remo:descricao "Agua/ergo Z1-Z7; act.E2; 2x 25’’ i3’; (1’@max_10’/20’)." ;
+    remo:fonte "plano1/E.S.AAC 24_25 S01-S04_v.1.2.pdf" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:temOpcaoPlaneada remo:opcao_ergo_atleta_A_2025-01-24 .
+
+remo:opcao_ergo_atleta_A_2025-01-20 a remo:OpcaoPlaneada ;
+    remo:descansoPlaneadoS 0 ;
+    remo:eAlternativa false ;
+    remo:modalidadePlaneada remo:Ergometro ;
+    remo:repeticoesPlaneadas 1 ;
+    remo:segmentosSemDistancia 0 ;
+    remo:temSegmentoPlaneado remo:segmento_ergo_atleta_A_2025-01-20_1 ;
+    remo:volumeEstimadoM 0 ;
+    remo:volumePrescritoM 1500 .
+
+remo:opcao_ergo_atleta_A_2025-01-22 a remo:OpcaoPlaneada ;
+    remo:descansoPlaneadoS 180 ;
+    remo:eAlternativa true ;
+    remo:modalidadePlaneada remo:Ergometro ;
+    remo:repeticoesPlaneadas 3 ;
+    remo:segmentosSemDistancia 3 ;
+    remo:temSegmentoPlaneado remo:segmento_ergo_atleta_A_2025-01-22_1 ;
+    remo:volumeEstimadoM 0 ;
+    remo:volumePrescritoM 0 .
+
+remo:opcao_ergo_atleta_A_2025-01-24 a remo:OpcaoPlaneada ;
+    remo:descansoPlaneadoS 180 ;
+    remo:eAlternativa true ;
+    remo:modalidadePlaneada remo:Ergometro ;
+    remo:repeticoesPlaneadas 2 ;
+    remo:segmentosSemDistancia 10 ;
+    remo:temSegmentoPlaneado remo:segmento_ergo_atleta_A_2025-01-24_1,
+        remo:segmento_ergo_atleta_A_2025-01-24_2,
+        remo:segmento_ergo_atleta_A_2025-01-24_3,
+        remo:segmento_ergo_atleta_A_2025-01-24_4,
+        remo:segmento_ergo_atleta_A_2025-01-24_5 ;
+    remo:volumeEstimadoM 0 ;
+    remo:volumePrescritoM 0 .
+
+remo:segmento_ergo_atleta_A_2025-01-20_1 a remo:SegmentoPlaneado ;
+    remo:distanciaPlaneadaM 1500 ;
+    remo:ordemNoTreino 1 ;
+    remo:zonaPlaneada "Z6" .
+
+remo:segmento_ergo_atleta_A_2025-01-22_1 a remo:SegmentoPlaneado ;
+    remo:duracaoPlaneadaS 1500 ;
+    remo:ordemNoTreino 1 ;
+    remo:zonaPlaneada "Z1/Z2" .
+
+remo:segmento_ergo_atleta_A_2025-01-24_1 a remo:SegmentoPlaneado ;
+    remo:duracaoPlaneadaS 600 ;
+    remo:ordemNoTreino 1 .
+
+remo:segmento_ergo_atleta_A_2025-01-24_2 a remo:SegmentoPlaneado ;
+    remo:duracaoPlaneadaS 60 ;
+    remo:ordemNoTreino 2 .
+
+remo:segmento_ergo_atleta_A_2025-01-24_3 a remo:SegmentoPlaneado ;
+    remo:duracaoPlaneadaS 540 ;
+    remo:ordemNoTreino 3 .
+
+remo:segmento_ergo_atleta_A_2025-01-24_4 a remo:SegmentoPlaneado ;
+    remo:duracaoPlaneadaS 60 ;
+    remo:ordemNoTreino 4 .
+
+remo:segmento_ergo_atleta_A_2025-01-24_5 a remo:SegmentoPlaneado ;
+    remo:duracaoPlaneadaS 240 ;
+    remo:ordemNoTreino 5 .
+

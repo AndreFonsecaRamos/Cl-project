@@ -1,0 +1,22 @@
+# Resposta certa (pergunta gerada): fcMedia do registo de 28/01/2026 (12:16).
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?fc_media
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?fim >= "2026-01-28T12:16:00+00:00"^^xsd:dateTime && ?fim < "2026-01-28T12:17:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_fc_media sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_fc_media;
+            sosa:hasSimpleResult ?fc_media.
+        FILTER (?grandeza_fc_media = remo:fcMedia)
+    }
+}

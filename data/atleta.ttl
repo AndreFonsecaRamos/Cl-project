@@ -1,0 +1,4 @@
+@prefix remo: <http://example.org/remo#> .
+
+remo:atleta_A a remo:Atleta .
+

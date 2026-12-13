@@ -1,0 +1,20 @@
+# Resposta certa: Calorias de todas as sessões de 26/12/2025, somadas.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (SUM(?calorias) AS ?calorias_total)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER (?data >= "2025-12-26T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-12-27T00:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs_calorias sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_calorias;
+            sosa:hasSimpleResult ?calorias.
+        FILTER (?grandeza_calorias = remo:caloriasTotais)
+    }
+}

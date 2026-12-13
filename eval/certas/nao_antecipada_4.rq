@@ -1,0 +1,29 @@
+# Resposta certa (pergunta final nao_antecipada_4): A última sessão até 30/11/2026, inclusive: distância e ritmo médio.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?data ?metros ?ritmo_s500
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER ((?data >= "2014-01-01T00:00:00+00:00"^^xsd:dateTime && ?data < "2026-12-01T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?metros.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    BIND(500 * ?duracao / ?metros AS ?ritmo_s500)
+}
+ORDER BY DESC(?data)
+LIMIT 1

@@ -1,0 +1,20 @@
+# Resposta certa (pergunta final p4_1): Duração ativa de todas as sessões de 20 a 26/01/2025.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (SUM(?duracao) AS ?duracao_s)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER ((?data >= "2025-01-20T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-01-27T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+}

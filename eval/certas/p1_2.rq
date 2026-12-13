@@ -1,0 +1,27 @@
+# Resposta certa (pergunta final p1_2): Potência dos 8 km de 18/11/2025, pelo ritmo médio.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?potencia_w
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER ((?data >= "2025-11-18T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-11-19T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia && ?distancia = 8000)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    BIND(2.8 / ((?duracao / ?distancia) * (?duracao / ?distancia) * (?duracao / ?distancia)) AS ?potencia_w)
+}

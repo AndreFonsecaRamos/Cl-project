@@ -1,0 +1,316 @@
+@prefix remo: <http://example.org/remo#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+remo:tabela_plano2_2025-10-20 a remo:TabelaAlvos ;
+    remo:fonte "Zonas treino 2025-10-20.jpeg" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:pertenceModelo remo:modelo_plano2 ;
+    remo:temAlvo remo:tabela_plano2_2025-10-20_18,
+        remo:tabela_plano2_2025-10-20_20,
+        remo:tabela_plano2_2025-10-20_22,
+        remo:tabela_plano2_2025-10-20_24,
+        remo:tabela_plano2_2025-10-20_26,
+        remo:tabela_plano2_2025-10-20_28,
+        remo:tabela_plano2_2025-10-20_30,
+        remo:tabela_plano2_2025-10-20_32 ;
+    remo:vigenteDesde "2025-10-20"^^xsd:date .
+
+remo:tabela_plano2_2025-10-31 a remo:TabelaAlvos ;
+    remo:fonte "Zonas treino 2025-10-31.jpeg" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:pertenceModelo remo:modelo_plano2 ;
+    remo:temAlvo remo:tabela_plano2_2025-10-31_18,
+        remo:tabela_plano2_2025-10-31_20,
+        remo:tabela_plano2_2025-10-31_22,
+        remo:tabela_plano2_2025-10-31_24,
+        remo:tabela_plano2_2025-10-31_26,
+        remo:tabela_plano2_2025-10-31_28,
+        remo:tabela_plano2_2025-10-31_30,
+        remo:tabela_plano2_2025-10-31_32 ;
+    remo:vigenteDesde "2025-10-31"^^xsd:date .
+
+remo:tabela_plano2_2025-11-14 a remo:TabelaAlvos ;
+    remo:fonte "Zonas treino 2025-11-14.jpeg" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:pertenceModelo remo:modelo_plano2 ;
+    remo:ressalva "Séries curtas até cerca de +10–15 W; longas até cerca de -10–15 W. Ajuste não aplicado automaticamente." ;
+    remo:temAlvo remo:tabela_plano2_2025-11-14_18,
+        remo:tabela_plano2_2025-11-14_20,
+        remo:tabela_plano2_2025-11-14_22,
+        remo:tabela_plano2_2025-11-14_24,
+        remo:tabela_plano2_2025-11-14_26,
+        remo:tabela_plano2_2025-11-14_28,
+        remo:tabela_plano2_2025-11-14_30,
+        remo:tabela_plano2_2025-11-14_32 ;
+    remo:vigenteDesde "2025-11-14"^^xsd:date .
+
+remo:tabela_plano2_2025-12-23 a remo:TabelaAlvos ;
+    remo:fonte "Zonas treino 2025-12-23.jpeg" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:pertenceModelo remo:modelo_plano2 ;
+    remo:ressalva "A V32 a tabela indica 310+ W. Comparação exata disponível até V30. Séries curtas até cerca de +10–15 W e longas até cerca de -10–15 W." ;
+    remo:temAlvo remo:tabela_plano2_2025-12-23_18,
+        remo:tabela_plano2_2025-12-23_20,
+        remo:tabela_plano2_2025-12-23_22,
+        remo:tabela_plano2_2025-12-23_24,
+        remo:tabela_plano2_2025-12-23_26,
+        remo:tabela_plano2_2025-12-23_28,
+        remo:tabela_plano2_2025-12-23_30,
+        remo:tabela_plano2_2025-12-23_32 ;
+    remo:vigenteDesde "2025-12-23"^^xsd:date .
+
+remo:tabela_plano1_2024-11-11 a remo:TabelaAlvos ;
+    remo:fonte "AAC 24_25 - Zonas  (watts) act11nov.pdf" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:pertenceModelo remo:modelo_plano1 ;
+    remo:temAlvo remo:tabela_plano1_2024-11-11_z1,
+        remo:tabela_plano1_2024-11-11_z2,
+        remo:tabela_plano1_2024-11-11_z3,
+        remo:tabela_plano1_2024-11-11_z3_mais ;
+    remo:vigenteDesde "2024-11-11"^^xsd:date .
+
+remo:tabela_plano1_2024-12-09 a remo:TabelaAlvos ;
+    remo:fonte "AAC 24_25 - Zonas  (watts) act09Dez.pdf" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:pertenceModelo remo:modelo_plano1 ;
+    remo:temAlvo remo:tabela_plano1_2024-12-09_z1,
+        remo:tabela_plano1_2024-12-09_z2,
+        remo:tabela_plano1_2024-12-09_z3,
+        remo:tabela_plano1_2024-12-09_z3_mais,
+        remo:tabela_plano1_2024-12-09_z4_mais ;
+    remo:vigenteDesde "2024-12-09"^^xsd:date .
+
+remo:tabela_plano1_2025-01 a remo:TabelaAlvos ;
+    remo:fonte "E.S.AAC 24_25 Zonas Treino C2_act._Jan25(ajuste).pdf" ;
+    remo:mesReferencia "2025-01"^^xsd:gYearMonth ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:pertenceModelo remo:modelo_plano1 ;
+    remo:temAlvo remo:tabela_plano1_2025-01_z1,
+        remo:tabela_plano1_2025-01_z2,
+        remo:tabela_plano1_2025-01_z3,
+        remo:tabela_plano1_2025-01_z4,
+        remo:tabela_plano1_2025-01_z4_mais,
+        remo:tabela_plano1_2025-01_z5,
+        remo:tabela_plano1_2025-01_z5_mais,
+        remo:tabela_plano1_2025-01_z5_menos,
+        remo:tabela_plano1_2025-01_z6 ;
+    remo:vigenteDesde "2025-01-01"^^xsd:date .
+
+remo:tabela_plano2_2025-10-20_18 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 18 ;
+    remo:potenciaAlvo 200 .
+
+remo:tabela_plano2_2025-10-20_20 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 20 ;
+    remo:potenciaAlvo 210 .
+
+remo:tabela_plano2_2025-10-20_22 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 22 ;
+    remo:potenciaAlvo 220 .
+
+remo:tabela_plano2_2025-10-20_24 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 24 ;
+    remo:potenciaAlvo 230 .
+
+remo:tabela_plano2_2025-10-20_26 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 26 ;
+    remo:potenciaAlvo 240 .
+
+remo:tabela_plano2_2025-10-20_28 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 28 ;
+    remo:potenciaAlvo 250 .
+
+remo:tabela_plano2_2025-10-20_30 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 30 ;
+    remo:potenciaAlvo 260 .
+
+remo:tabela_plano2_2025-10-20_32 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 32 ;
+    remo:potenciaAlvo 270 .
+
+remo:tabela_plano2_2025-10-31_18 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 18 ;
+    remo:potenciaAlvo 205 .
+
+remo:tabela_plano2_2025-10-31_20 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 20 ;
+    remo:potenciaAlvo 215 .
+
+remo:tabela_plano2_2025-10-31_22 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 22 ;
+    remo:potenciaAlvo 225 .
+
+remo:tabela_plano2_2025-10-31_24 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 24 ;
+    remo:potenciaAlvo 235 .
+
+remo:tabela_plano2_2025-10-31_26 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 26 ;
+    remo:potenciaAlvo 245 .
+
+remo:tabela_plano2_2025-10-31_28 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 28 ;
+    remo:potenciaAlvo 255 .
+
+remo:tabela_plano2_2025-10-31_30 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 30 ;
+    remo:potenciaAlvo 265 .
+
+remo:tabela_plano2_2025-10-31_32 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 32 ;
+    remo:potenciaAlvo 275 .
+
+remo:tabela_plano2_2025-11-14_18 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 18 ;
+    remo:potenciaAlvo 205 .
+
+remo:tabela_plano2_2025-11-14_20 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 20 ;
+    remo:potenciaAlvo 225 .
+
+remo:tabela_plano2_2025-11-14_22 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 22 ;
+    remo:potenciaAlvo 235 .
+
+remo:tabela_plano2_2025-11-14_24 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 24 ;
+    remo:potenciaAlvo 248 .
+
+remo:tabela_plano2_2025-11-14_26 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 26 ;
+    remo:potenciaAlvo 258 .
+
+remo:tabela_plano2_2025-11-14_28 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 28 ;
+    remo:potenciaAlvo 268 .
+
+remo:tabela_plano2_2025-11-14_30 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 30 ;
+    remo:potenciaAlvo 278 .
+
+remo:tabela_plano2_2025-11-14_32 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 32 ;
+    remo:potenciaAlvo 290 .
+
+remo:tabela_plano2_2025-12-23_18 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 18 ;
+    remo:potenciaAlvo 210 .
+
+remo:tabela_plano2_2025-12-23_20 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 20 ;
+    remo:potenciaAlvo 225 .
+
+remo:tabela_plano2_2025-12-23_22 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 22 ;
+    remo:potenciaAlvo 235 .
+
+remo:tabela_plano2_2025-12-23_24 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 24 ;
+    remo:potenciaAlvo 258 .
+
+remo:tabela_plano2_2025-12-23_26 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 26 ;
+    remo:potenciaAlvo 270 .
+
+remo:tabela_plano2_2025-12-23_28 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 28 ;
+    remo:potenciaAlvo 285 .
+
+remo:tabela_plano2_2025-12-23_30 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 30 ;
+    remo:potenciaAlvo 300 .
+
+remo:tabela_plano2_2025-12-23_32 a remo:AlvoCadencia ;
+    remo:cadenciaAlvo 32 ;
+    remo:potenciaAlvoMinima 310 .
+
+remo:tabela_plano1_2024-11-11_z1 a remo:ZonaTreino ;
+    remo:codigoZona "Z1" ;
+    remo:potenciaAlvo 175 ;
+    remo:toleranciaPotenciaW 7 .
+
+remo:tabela_plano1_2024-11-11_z2 a remo:ZonaTreino ;
+    remo:codigoZona "Z2" ;
+    remo:potenciaAlvo 200 ;
+    remo:toleranciaPotenciaW 5 .
+
+remo:tabela_plano1_2024-11-11_z3 a remo:ZonaTreino ;
+    remo:codigoZona "Z3" ;
+    remo:potenciaAlvo 215 ;
+    remo:toleranciaPotenciaW 3 .
+
+remo:tabela_plano1_2024-11-11_z3_mais a remo:ZonaTreino ;
+    remo:codigoZona "Z3+" ;
+    remo:potenciaAlvo 225 ;
+    remo:toleranciaPotenciaW 3 .
+
+remo:tabela_plano1_2024-12-09_z1 a remo:ZonaTreino ;
+    remo:codigoZona "Z1" ;
+    remo:potenciaAlvo 175 ;
+    remo:toleranciaPotenciaW 7 .
+
+remo:tabela_plano1_2024-12-09_z2 a remo:ZonaTreino ;
+    remo:codigoZona "Z2" ;
+    remo:potenciaAlvo 200 ;
+    remo:toleranciaPotenciaW 5 .
+
+remo:tabela_plano1_2024-12-09_z3 a remo:ZonaTreino ;
+    remo:codigoZona "Z3" ;
+    remo:potenciaAlvo 215 ;
+    remo:toleranciaPotenciaW 3 .
+
+remo:tabela_plano1_2024-12-09_z3_mais a remo:ZonaTreino ;
+    remo:codigoZona "Z3+" ;
+    remo:potenciaAlvo 225 ;
+    remo:toleranciaPotenciaW 3 .
+
+remo:tabela_plano1_2024-12-09_z4_mais a remo:ZonaTreino ;
+    remo:codigoZona "Z4+" ;
+    remo:potenciaAlvo 260 .
+
+remo:tabela_plano1_2025-01_z1 a remo:ZonaTreino ;
+    remo:codigoZona "Z1" ;
+    remo:potenciaAlvo 180 ;
+    remo:toleranciaPotenciaW 10 .
+
+remo:tabela_plano1_2025-01_z2 a remo:ZonaTreino ;
+    remo:codigoZona "Z2" ;
+    remo:potenciaAlvo 195 ;
+    remo:toleranciaPotenciaW 5 .
+
+remo:tabela_plano1_2025-01_z3 a remo:ZonaTreino ;
+    remo:codigoZona "Z3" ;
+    remo:potenciaAlvo 220 .
+
+remo:tabela_plano1_2025-01_z4 a remo:ZonaTreino ;
+    remo:codigoZona "Z4" ;
+    remo:potenciaAlvo 240 .
+
+remo:tabela_plano1_2025-01_z4_mais a remo:ZonaTreino ;
+    remo:codigoZona "Z4+" ;
+    remo:potenciaAlvo 260 .
+
+remo:tabela_plano1_2025-01_z5 a remo:ZonaTreino ;
+    remo:codigoZona "Z5" ;
+    remo:potenciaAlvo 315 .
+
+remo:tabela_plano1_2025-01_z5_mais a remo:ZonaTreino ;
+    remo:codigoZona "Z5+" ;
+    remo:potenciaAlvo 320 .
+
+remo:tabela_plano1_2025-01_z5_menos a remo:ZonaTreino ;
+    remo:codigoZona "Z5-" ;
+    remo:potenciaAlvo 300 .
+
+remo:tabela_plano1_2025-01_z6 a remo:ZonaTreino ;
+    remo:codigoZona "Z6" ;
+    remo:potenciaAlvo 350 .
+
+remo:modelo_plano1 a remo:ModeloTreino ;
+    remo:descricao "Treinador da época 2024/2025. Alvos de potência para manter; não são limites de classificação." ;
+    remo:tipoModelo "alvos_por_zona" .
+
+remo:modelo_plano2 a remo:ModeloTreino ;
+    remo:descricao "Treinador 2 — época 2025/2026. Alvos em watts por cadência; não equivalem a zonas fisiológicas." ;
+    remo:tipoModelo "alvos_por_cadencia" .
+

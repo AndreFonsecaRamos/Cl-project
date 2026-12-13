@@ -1,0 +1,33 @@
+# Resposta certa (pergunta de teste t11): Potência e FC média dos treinos longos de 13/02/2026 (~14 km) e 12/12/2025 (~22 km).
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?potencia_w ?fc_media_bpm
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER ((?data >= "2026-02-13T00:00:00+00:00"^^xsd:dateTime && ?data < "2026-02-14T00:00:00+00:00"^^xsd:dateTime) || (?data >= "2025-12-12T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-12-13T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia && ?distancia >= 13000)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    {
+        ?obs_fc sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_fc;
+            sosa:hasSimpleResult ?fc_media_bpm.
+        FILTER (?grandeza_fc = remo:fcMedia)
+    }
+    BIND(2.8 / ((?duracao / ?distancia) * (?duracao / ?distancia) * (?duracao / ?distancia)) AS ?potencia_w)
+}

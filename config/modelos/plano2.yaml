@@ -1,0 +1,26 @@
+id: plano2
+nome: Treinador 2 — época 2025/2026
+tipo: alvos_por_cadencia
+descricao: Alvos em watts por cadência; não equivalem a zonas fisiológicas.
+atleta: atleta_A
+# Último dia em que a última tabela vale (para a tabelaAplicada das sessões).
+# Fim da época, confirmado pelo atleta a 11/12/2026: entre épocas não vale nenhuma tabela.
+ate: '2026-07-04'
+versoes:
+  - desde: '2025-10-20'
+    fonte: Zonas treino 2025-10-20.jpeg
+    alvos: {'18': 200, '20': 210, '22': 220, '24': 230, '26': 240, '28': 250, '30': 260, '32': 270}
+  - desde: '2025-10-31'
+    fonte: Zonas treino 2025-10-31.jpeg
+    alvos: {'18': 205, '20': 215, '22': 225, '24': 235, '26': 245, '28': 255, '30': 265, '32': 275}
+  - desde: '2025-11-14'
+    fonte: Zonas treino 2025-11-14.jpeg
+    nota: Séries curtas até cerca de +10–15 W; longas até cerca de -10–15 W. Ajuste não aplicado automaticamente.
+    alvos: {'18': 205, '20': 225, '22': 235, '24': 248, '26': 258, '28': 268, '30': 278, '32': 290}
+    # V32: a imagem indica 275 W (abaixo da V30); o atleta corrigiu para 290 W a 12/12/2026 (erro de ajuste na tabela).
+  - desde: '2025-12-23'
+    fonte: Zonas treino 2025-12-23.jpeg
+    nota: A V32 a tabela indica 310+ W. Comparação exata disponível até V30. Séries curtas até cerca de +10–15 W e longas até cerca de -10–15 W.
+    alvos: {'18': 210, '20': 225, '22': 235, '24': 258, '26': 270, '28': 285, '30': 300}
+    # «310+»: só se sabe o mínimo (potenciaAlvoMinima), não o valor exato.
+    alvos_minimos: {'32': 310}

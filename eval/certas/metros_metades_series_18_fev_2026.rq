@@ -1,0 +1,23 @@
+# Resposta certa: metros das séries 1 a 5 e das séries 6 a 10 do treino de 18 de fevereiro de 2026.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (SUM(IF(?ordem <= 5, ?distancia_m, 0)) AS ?primeira_metade_m)
+       (SUM(IF(?ordem > 5, ?distancia_m, 0)) AS ?segunda_metade_m)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?intervalo.
+        ?intervalo remo:ordemNoTreino ?ordem.
+        FILTER (?data >= "2026-02-18T00:00:00+00:00"^^xsd:dateTime && ?data < "2026-02-19T00:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs sosa:hasFeatureOfInterest ?intervalo;
+            sosa:observedProperty ?grandeza;
+            sosa:hasSimpleResult ?distancia_m.
+        FILTER (?grandeza = remo:distancia)
+    }
+}

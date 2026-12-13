@@ -1,0 +1,31 @@
+# Resposta certa (pergunta final p1_3): Diferença para 248 W de cada série do 2×8 min de 23/11/2025.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?ordem ?diferenca_w
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2025-11-23T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-11-24T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    BIND(2.8 / ((?duracao / ?distancia) * (?duracao / ?distancia) * (?duracao / ?distancia)) AS ?potencia_w)
+    BIND(?potencia_w - 248 AS ?diferenca_w)
+}
+ORDER BY ?ordem

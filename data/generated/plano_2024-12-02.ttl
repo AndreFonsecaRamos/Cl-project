@@ -1,0 +1,11 @@
+@prefix remo: <http://example.org/remo#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+remo:plano_atleta_A_2024-12-02 a remo:PlanoTreino ;
+    remo:dataPlaneada "2024-12-02"^^xsd:date ;
+    remo:descricao "Força FHB1" ;
+    remo:fonte "plano1/E.S.AAC 24_25 S46-S49.pdf" ;
+    remo:forcaPrevista true ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:tabelaAlvosPlaneada remo:tabela_plano1_2024-11-11 .
+

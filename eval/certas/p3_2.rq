@@ -1,0 +1,52 @@
+# Resposta certa (pergunta final p3_2): 5×12 min de 27/12/2024: a menor distância de uma série e a última menos a primeira.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?menor_m ?ganho_m
+WHERE {
+    {
+        SELECT (MIN(?distancia) AS ?menor_m)
+        WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2024-12-27T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-28T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+        }
+    }
+    {
+        SELECT ((?distancia_ultima - ?distancia_primeira) AS ?ganho_m)
+        WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?primeira, ?ultima.
+        ?primeira remo:ordemNoTreino 1.
+        ?ultima remo:ordemNoTreino 5.
+        FILTER ((?data >= "2024-12-27T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-28T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_primeira sosa:hasFeatureOfInterest ?primeira;
+            sosa:observedProperty ?grandeza_primeira;
+            sosa:hasSimpleResult ?distancia_primeira.
+        FILTER (?grandeza_primeira = remo:distancia)
+    }
+    {
+        ?obs_ultima sosa:hasFeatureOfInterest ?ultima;
+            sosa:observedProperty ?grandeza_ultima;
+            sosa:hasSimpleResult ?distancia_ultima.
+        FILTER (?grandeza_ultima = remo:distancia)
+    }
+        }
+    }
+}

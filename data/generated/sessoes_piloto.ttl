@@ -1,0 +1,127 @@
+@prefix remo: <http://example.org/remo#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+remo:distancia_108542497 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108542497 ;
+    sosa:hasSimpleResult 10000 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108544335 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108544335 ;
+    sosa:hasSimpleResult 6000 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108590335 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108590335 ;
+    sosa:hasSimpleResult 8000 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108634091 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108634091 ;
+    sosa:hasSimpleResult 2007 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108654768 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108654768 ;
+    sosa:hasSimpleResult 1003 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108655679 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108655679 ;
+    sosa:hasSimpleResult 9985 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108756546 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108756546 ;
+    sosa:hasSimpleResult 1003 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108757483 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108757483 ;
+    sosa:hasSimpleResult 8453 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108758521 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108758521 ;
+    sosa:hasSimpleResult 8509 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108773570 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108773570 ;
+    sosa:hasSimpleResult 2011 ;
+    sosa:observedProperty remo:distancia .
+
+remo:distancia_108774534 a sosa:Observation ;
+    sosa:hasFeatureOfInterest remo:sessao_108774534 ;
+    sosa:hasSimpleResult 4303 ;
+    sosa:observedProperty remo:distancia .
+
+remo:sessao_108542497 a remo:Sessao ;
+    remo:dataInicio "2025-11-17T18:35:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "trabalho_principal" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108544335 a remo:Sessao ;
+    remo:dataInicio "2025-11-17T19:06:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "trabalho_principal" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108590335 a remo:Sessao ;
+    remo:dataInicio "2025-11-18T18:50:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "suplemento" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108634091 a remo:Sessao ;
+    remo:dataInicio "2025-11-19T18:07:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "aquecimento" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108654768 a remo:Sessao ;
+    remo:dataInicio "2025-11-20T07:34:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "aquecimento" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108655679 a remo:Sessao ;
+    remo:dataInicio "2025-11-20T08:17:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "trabalho_principal" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108756546 a remo:Sessao ;
+    remo:dataInicio "2025-11-22T18:56:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "aquecimento" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108757483 a remo:Sessao ;
+    remo:dataInicio "2025-11-22T19:32:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "trabalho_principal" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108758521 a remo:Sessao ;
+    remo:dataInicio "2025-11-22T20:19:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "trabalho_principal" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108773570 a remo:Sessao ;
+    remo:dataInicio "2025-11-23T11:51:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "aquecimento" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:sessao_108774534 a remo:Sessao ;
+    remo:dataInicio "2025-11-23T12:26:00+00:00"^^xsd:dateTime ;
+    remo:modalidade remo:Ergometro ;
+    remo:papelNoTreino "trabalho_principal" ;
+    remo:realizadaPor remo:atleta_A .
+
+remo:atleta_A a remo:Atleta .
+

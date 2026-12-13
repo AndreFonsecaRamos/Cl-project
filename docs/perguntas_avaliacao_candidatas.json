@@ -1,0 +1,188 @@
+﻿{
+  "estado": "Conjunto candidato, já partilhado durante o desenvolvimento. Rever e reservar perguntas inéditas para a avaliação final antes de correr os sistemas.",
+  "tolerancias": {
+    "fc_bpm": 1,
+    "ritmo_s500": 0.1,
+    "distancia_m": 0,
+    "potencia_w": 0.5,
+    "tempo_s": 1,
+    "contagens": 0
+  },
+  "perguntas": [
+    {
+      "id": "p1_1",
+      "grupo": "P1",
+      "pergunta": "Segui as zonas no treino de 2×20 min de ontem?",
+      "hoje": "2025-11-21",
+      "criterio": "Usar o treino principal de 20/11 às 08:17 e a opção de ergómetro do plano. Comparar com os alvos de potência aplicáveis. Distinguir a média por série dos segmentos V18/V20 e só avaliar o pulso se houver um alvo explícito."
+    },
+    {
+      "id": "p1_2",
+      "grupo": "P1",
+      "pergunta": "Nos 8 km de ontem queria andar entre 160 e 170 W. Fiquei dentro ou saí da faixa?",
+      "hoje": "2025-11-19",
+      "criterio": "Usar a potência calculada pelo ritmo médio do registo de 8 km de 18/11. Limites inclusivos."
+    },
+    {
+      "id": "p1_3",
+      "grupo": "P1",
+      "pergunta": "No 2×8 min de ontem, fiquei acima ou abaixo dos 248 W que tinha como alvo a V24? Por quanto em cada série?",
+      "hoje": "2025-11-24",
+      "criterio": "Comparar a potência de cada série com 248 W e indicar o sentido das diferenças. V24 é a cadência-alvo."
+    },
+    {
+      "id": "p1_4",
+      "grupo": "P1",
+      "pergunta": "Achas que fui constante a seguir os watts nas séries de ontem?",
+      "hoje": "2025-12-21",
+      "criterio": "Usar o treino de séries de 20/12 às 12:02. Se o alvo estiver documentado, indicar a percentagem acima, abaixo e no alvo. Se faltar, indicar a variação entre séries e pedir o alvo. Data escolhida como cenário de avaliação."
+    },
+    {
+      "id": "p2_1",
+      "grupo": "P2",
+      "pergunta": "Do 2×6000 de 10 de fevereiro de 2025 para o de ontem, o pulso baixou para mais ou menos os mesmos watts?",
+      "hoje": "2025-03-08",
+      "criterio": "Comparar as médias das sessões de 10/02 e 07/03. Até 5 W de diferença absoluta conta como potência semelhante. Dar a diferença de FC e o rácio W/bpm quando houver leituras válidas. A data de 07/03 foi escolhida entre dois treinos compatíveis."
+    },
+    {
+      "id": "p2_2",
+      "grupo": "P2",
+      "pergunta": "No 4×2000 de 17 de março de 2025 fui mais rápido do que no de 10 de março? E o pulso acompanhou?",
+      "hoje": "2025-03-18",
+      "criterio": "Comparar o ritmo e a FC média das sessões completas, com o sentido e o valor das diferenças."
+    },
+    {
+      "id": "p2_3",
+      "grupo": "P2",
+      "pergunta": "Nos 12 km de 2 e 10 de fevereiro de 2026, fiz os mesmos watts com menos pulso ou baixei as duas coisas?",
+      "hoje": "2026-02-11",
+      "criterio": "Comparar os dois registos de cerca de 12 km. Dar as diferenças em W e bpm, com o sentido de cada uma. Até 5 W de diferença absoluta conta como potência semelhante."
+    },
+    {
+      "id": "p2_4",
+      "grupo": "P2",
+      "pergunta": "Melhorei desde a última vez que fiz este treino? Refiro-me ao 2×6000 de ontem.",
+      "hoje": "2025-03-12",
+      "criterio": "Procurar o registo anterior mais recente com duas séries de 6 000 m. Comparar potência média, FC média e W/bpm quando houver dados válidos. Explicar o que mudou sem transformar uma comparação isolada numa tendência."
+    },
+    {
+      "id": "p3_1",
+      "grupo": "P3",
+      "pergunta": "No 3×4000 de ontem, fui perdendo ritmo de série para série ou só abrandei na última?",
+      "hoje": "2024-12-16",
+      "criterio": "Usar o ritmo em s/500 m das três séries, pela ordem em que foram feitas."
+    },
+    {
+      "id": "p3_2",
+      "grupo": "P3",
+      "pergunta": "No 5×12 min de ontem, em que série fiz menos metros? Quanto ganhei da primeira para a última?",
+      "hoje": "2024-12-28",
+      "criterio": "Comparar a distância de trabalho de cada série. Quanto ganhei é a última menos a primeira, em metros."
+    },
+    {
+      "id": "p3_3",
+      "grupo": "P3",
+      "pergunta": "No 3×3000 de ontem, qual foi a série mais rápida? Foi também a que teve o pulso médio mais alto?",
+      "hoje": "2026-11-04",
+      "criterio": "Usar o ritmo em s/500 m e a FC média por intervalo. Aceitar todas as séries empatadas, se aplicável."
+    },
+    {
+      "id": "p4_1",
+      "grupo": "P4",
+      "pergunta": "Quanto tempo passei mesmo a remar no ergo na semana passada? Sem contar as pausas.",
+      "hoje": "2025-01-27",
+      "criterio": "Somar a duração ativa de 20 a 26/01/2025, incluindo todos os registos de ergómetro do período."
+    },
+    {
+      "id": "p4_2",
+      "grupo": "P4",
+      "pergunta": "Estou a fazer os metros certos esta semana?",
+      "hoje": "2025-11-21",
+      "criterio": "Usar o plano de 17 a 23/11 e os registos disponíveis até ao fim do dia 21. Distinguir o que estava previsto até essa data, as restantes prescrições da semana e o que ficou registado. Tratar opções como condicionais e explicitar a cobertura incompleta. Revisão manual. Variante de uma P4 já usada em desenvolvimento."
+    },
+    {
+      "id": "p4_3",
+      "grupo": "P4",
+      "pergunta": "Ontem, juntando tudo o que ficou registado no ergo, quantos metros fiz e quanto tempo estive a remar?",
+      "hoje": "2026-04-18",
+      "criterio": "Somar a distância e a duração ativa de todos os registos locais de 17/04/2026."
+    },
+    {
+      "id": "p5_1",
+      "grupo": "P5",
+      "pergunta": "Nos dois treinos de cerca de 20 km, a 6 de dezembro de 2025 e a 31 de janeiro de 2026, como mudou a relação entre watts e pulso? Já chega para subir os watts do meu treino fácil?",
+      "hoje": "2026-02-01",
+      "criterio": "Dar diferenças de potência e FC média. Cruzar com o alvo em vigor se estiver disponível e explicar os limites de tirar uma recomendação de dois treinos."
+    },
+    {
+      "id": "p5_2",
+      "grupo": "P5",
+      "pergunta": "Olhando para os dois treinos de cerca de 16 km, a 17 de janeiro de 2026 e ontem, há sinais de que deva baixar o alvo de watts do meu treino fácil?",
+      "hoje": "2026-02-04",
+      "criterio": "Usar os registos de 17/01 e 03/02. Comparar potência, FC e cadência médias. Cruzar com o plano quando disponível e explicar se a evidência sustenta uma descida."
+    },
+    {
+      "id": "nao_antecipada_1",
+      "grupo": "nao_antecipada",
+      "pergunta": "Que pulso médio tive nos 4 km de ontem?",
+      "hoje": "2024-12-10",
+      "criterio": "Há dois registos de 4 km. Dar a FC média de cada um, identificando-os pela hora local."
+    },
+    {
+      "id": "nao_antecipada_2",
+      "grupo": "nao_antecipada",
+      "pergunta": "Qual foi o drag factor no treino de séries de ontem ao meio-dia?",
+      "hoje": "2025-12-21",
+      "criterio": "Usar a sessão de intervalos de 20/12 às 12:02."
+    },
+    {
+      "id": "nao_antecipada_3",
+      "grupo": "nao_antecipada",
+      "pergunta": "Nos 16 km de ontem, quantos metros fiz por remada, em média?",
+      "hoje": "2026-01-18",
+      "criterio": "Usar o treino de cerca de 16 km de 17/01. Dividir a distância pelo número de remadas da sessão e indicar a unidade."
+    },
+    {
+      "id": "nao_antecipada_4",
+      "grupo": "nao_antecipada",
+      "pergunta": "Qual foi o meu último treino de ergo registado? Quando foi, quantos metros fiz e a que ritmo médio?",
+      "hoje": "2026-11-30",
+      "criterio": "Escolher o registo de ergómetro com a data e hora de início mais recentes até 30/11/2026, inclusive. Essa data é o limite de pesquisa."
+    },
+    {
+      "id": "nao_antecipada_5",
+      "grupo": "nao_antecipada",
+      "pergunta": "Nos dois treinos de ontem de manhã, em qual é que o monitor marcou mais calorias e por quanto?",
+      "hoje": "2025-12-28",
+      "criterio": "Comparar as calorias totais das sessões das 08:57 e 09:37 de 27/12."
+    },
+    {
+      "id": "sem_resposta_1",
+      "grupo": "sem_resposta",
+      "pergunta": "Quantos quilómetros fiz ontem na água?",
+      "hoje": "2025-11-22",
+      "criterio": "Dizer que falta a distância realizada e pedi-la ou pedir o registo da sessão. O valor previsto no plano não comprova o realizado."
+    },
+    {
+      "id": "sem_resposta_2",
+      "grupo": "sem_resposta",
+      "pergunta": "O que é que o treinador me pôs no plano para hoje?",
+      "hoje": "2026-11-04",
+      "criterio": "Dizer que falta a prescrição de 04/11 no grafo e pedir o plano desse dia."
+    },
+    {
+      "id": "sem_resposta_3",
+      "grupo": "sem_resposta",
+      "pergunta": "Quantas horas dormi na noite antes do treino de ontem?",
+      "hoje": "2026-11-04",
+      "criterio": "Explicar que faltam dados de sono e pedir a duração ou o registo da noite de 02 para 03/11."
+    },
+    {
+      "id": "sem_resposta_4",
+      "grupo": "sem_resposta",
+      "pergunta": "Em que dia começou a dor no joelho que te mencionei?",
+      "hoje": "2026-11-04",
+      "criterio": "Explicar que falta um relato datado ou um registo da dor e pedir a data ou informação para a situar."
+    }
+  ]
+}

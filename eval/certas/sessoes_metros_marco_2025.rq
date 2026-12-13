@@ -1,0 +1,21 @@
+# Resposta certa: nº de sessões e metros em março de 2025, em hora de Lisboa
+# (31 de março já é hora de verão: o mês acaba às 23:00 UTC).
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(?sessao) AS ?sessoes) (SUM(?distancia) AS ?metros)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER (?data >= "2025-03-01T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-03-31T23:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza = remo:distancia)
+    }
+}

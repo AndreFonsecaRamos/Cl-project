@@ -1,0 +1,14 @@
+# Tabelas de alvos de um atleta, com a data desde a qual valem (ou só o mês) e o modelo.
+# Parâmetros: ?atleta
+# Usada em: prescrição semanal (src/semana.py)
+
+PREFIX remo: <http://example.org/remo#>
+
+SELECT ?tabela ?desde ?mes ?modelo
+WHERE {
+    ?tabela a remo:TabelaAlvos;
+        remo:paraAtleta ?atleta;
+        remo:pertenceModelo ?modelo.
+    OPTIONAL { ?tabela remo:vigenteDesde ?desde. }
+    OPTIONAL { ?tabela remo:mesReferencia ?mes. }
+}

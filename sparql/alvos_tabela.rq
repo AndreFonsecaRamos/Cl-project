@@ -1,0 +1,16 @@
+# Alvos de potência de uma tabela: por voga (2025/26) ou por zona (2024/25), com o
+# mínimo («310+») e a tolerância quando existem.
+# Parâmetros: ?tabela
+# Usada em: prescrição (src/prescricao.py)
+
+PREFIX remo: <http://example.org/remo#>
+
+SELECT ?cadencia ?zona ?watts ?minimo ?tolerancia
+WHERE {
+    ?tabela remo:temAlvo ?alvo.
+    OPTIONAL { ?alvo remo:cadenciaAlvo ?cadencia. }
+    OPTIONAL { ?alvo remo:codigoZona ?zona. }
+    OPTIONAL { ?alvo remo:potenciaAlvo ?watts. }
+    OPTIONAL { ?alvo remo:potenciaAlvoMinima ?minimo. }
+    OPTIONAL { ?alvo remo:toleranciaPotenciaW ?tolerancia. }
+}

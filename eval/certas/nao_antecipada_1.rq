@@ -1,0 +1,26 @@
+# Resposta certa (pergunta final nao_antecipada_1): FC média de cada sessão de 4 km de 09/12/2024.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?fc_media_bpm
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER ((?data >= "2024-12-09T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-10T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia && ?distancia = 4000)
+    }
+    {
+        ?obs_fc sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_fc;
+            sosa:hasSimpleResult ?fc_media_bpm.
+        FILTER (?grandeza_fc = remo:fcMedia)
+    }
+}

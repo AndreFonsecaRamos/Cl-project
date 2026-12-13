@@ -1,0 +1,20 @@
+# Resposta certa: metros e nº de sessões de 3 a 9 de março de 2025.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (SUM(?distancia_m) AS ?metros) (COUNT(?sessao) AS ?sessoes)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER (?data >= "2025-03-03T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-03-10T00:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza;
+            sosa:hasSimpleResult ?distancia_m.
+        FILTER (?grandeza = remo:distancia)
+    }
+}

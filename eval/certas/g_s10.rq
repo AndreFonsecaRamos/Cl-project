@@ -1,0 +1,25 @@
+# Resposta certa (pergunta gerada): metros de cada série do treino de séries de 28/12/2024 (13:07).
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?ordem ?metros
+WHERE {
+    {
+        ?sessao a remo:SessaoIntervalos;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2024-12-28T00:00:00+00:00"^^xsd:dateTime && ?data < "2024-12-29T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_metros sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_metros;
+            sosa:hasSimpleResult ?metros.
+        FILTER (?grandeza_metros = remo:distancia)
+    }
+}
+ORDER BY ?ordem

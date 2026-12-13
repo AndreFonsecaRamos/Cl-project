@@ -1,0 +1,69 @@
+%%%% Proposta de Projeto — Knowledge and Language 2026/2027 (Fase 1)
+%%%% Formato IJCAI-26 (ijcai26.sty), 1 página. Compilar com pdfLaTeX.
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai26}
+% Proposta de 1 página: caixa do título um pouco mais baixa do que os 2,25 in do IJCAI.
+\setlength\titlebox{1.8in}
+
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+% Aspas portuguesas (« »).
+\newcommand{\aspas}[1]{\guillemotleft{}#1\guillemotright{}}
+% Nomes com hífen que não devem partir no fim da linha.
+\newcommand{\BYOKG}{\mbox{BYOKG-RAG}}
+\newcommand{\GRet}{\mbox{G-Retriever}}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2026.0)
+}
+
+\title{Proposta de Projeto: Treinador de Remo Fundamentado num Grafo de Conhecimento e Consciente de Conflitos}
+
+\author{
+Autor 1 \and Autor 2
+\affiliations
+Departamento de Engenharia Informática, Universidade de Coimbra
+\emails
+\{autor1, autor2\}@example.org
+}
+
+\begin{document}
+
+\maketitle
+
+\paragraph{Problema.} Os LLMs, quando usados como treinadores, dão prescrições plausíveis mas não verificáveis: podem errar cálculos de ritmo e cálculos de carga semanais, ignorar os dados telemétricos do atleta e não verificar a veracidade do relato do atleta quando entra em conflito com a telemetria. Na sua maioria, os trabalhos que ligam LLMs a grafos de conhecimento (KGs) são testados em grafos enciclopédicos, não avaliando a fidelidade, não tratam conflitos entre o atleta, os sensores e as regras do plano.
+
+\paragraph{Objetivos.} \textbf{(O1)} Modelar a telemetria do ergómetro via SOSA e integrar as regras do plano de treino numa estrutura OWL/RDF. \textbf{(O2)} Construir um treinador de remo fundamentado num grafo de conhecimento (KG), ligando cada resposta e prescrição aos triplos ou às consultas que a suportam. \textbf{(O3)} Detetar discrepâncias entre o relato do atleta e os dados do KG (acordo, contradição, lacuna) e decidir a próxima ação: prescrever o treino, consultar o KG, perguntar ao atleta ou suspender a prescrição. \textbf{(O4)} Comparar o desempenho do sistema face a modelos de referência, avaliando métricas de exatidão, fidelidade e deteção de conflitos.
+
+
+\paragraph{Dados.} \textbf{(i)} Cerca de 800\,km de treinos de um dos autores num ergómetro Concept2, em duas épocas, e possivelmente de outros atletas da Secção de Desportos Náuticos da AAC, exportados do Concept2 Logbook: resumos de sessão e, nas sessões gravadas com a app ErgData, dados remada a remada (ritmo, cadência, potência). Só parte das sessões tem frequência cardíaca. Os dados serão usados com consentimento, pseudonimizados e não serão publicados. \textbf{(ii)} Os ficheiros de teste do \emph{rowingdata} (licença MIT), para o trabalho ser reprodutível. \textbf{(iii)} O plano de treino do clube, formalizado com o atleta. \textbf{(iv)} Pelo menos 20 relatos reais do atleta, e perguntas e relatos gerados a partir do KG, com a resposta certa obtida por SPARQL e conflitos injetados.
+
+\paragraph{Ferramentas.} Python; rdflib (RDF, SPARQL) e Protégé; Concept2 Logbook (exportação e API) e rowingdata para ler os dados; LLMs locais (ex. Llama 3.1, via Ollama); um modelo de embeddings para a baseline vetorial.
+
+\paragraph{Abordagem.} \textbf{(1)} Vamos converter os registos do Concept2 para RDF com o SOSA e modelar o plano de treino em OWL; regras em SPARQL vão classificar cada sessão na sua zona de treino. \textbf{(2)} Para responder ou prescrever, o LLM vai explorar o grafo passo a passo, como no PoG, e usar SPARQL quando precisar de médias ou totais, como no \BYOKG{}. \textbf{(3)} As afirmações do relato do atleta serão comparadas com o KG e classificadas como acordo, contradição ou lacuna, como em Pugh et~al. \textbf{(4)} O treinador vai estimar a incerteza pela concordância entre várias respostas do LLM e pelos dados em falta, e escolher a ação de maior utilidade esperada, sabendo
+que prescrever carga a mais é o erro mais grave.
+
+\paragraph{Baselines.} \textbf{(B1)} LLM com acesso aos dados resumidos e ao plano de treino do atleta, sem KG; \textbf{(B2)} RAG vetorial sobre os registos de treino em CSV e o plano de treino; \textbf{(B3)} tradução direta da pergunta numa única consulta SPARQL, sem exploração iterativa do grafo. Ablações: sistema sem SPARQL, sem exploração do grafo e sem reconciliação de conflitos.
+
+\paragraph{Avaliação.} \textbf{(a)} Exatidão: \emph{exact match} nas respostas categóricas e erro absoluto nos valores numéricos (ritmo em s/500\,m, distâncias e frequência cardíaca). \textbf{(b)}~Fidelidade: percentagem de afirmações e números na resposta que são suportados pelos triplos do KG. \textbf{(c)}~Conflitos: precisão, \emph{recall} e F1 por classe, com a reconciliação avaliada isoladamente e em cadeia. \textbf{(d)}~Exatidão em função da taxa de suspensão. \textbf{(e)}~Eficiência: chamadas ao LLM e tempo por resposta. \textbf{(f)}~Apreciação de uma amostra de prescrições pelo atleta.
+
+\paragraph{Contribuição esperada.} A principal contribuição será um treinador de remo fundamentado num KG com os dados do atleta, que deteta conflitos entre o seu relato e os sensores, algo que não encontrámos na literatura revista. Ficarão também uma ontologia e um KG de remo, com o conversor dos dados do Concept2, um conjunto de avaliação com conflitos reais e sintéticos, e a comparação com as baselines.
+
+\paragraph{Ligação à literatura e à matéria.} Inspiramo-nos no PoG, no \BYOKG{}, em Pugh et~al.\ e em Jiang et~al.; a fidelidade será medida como no GCR e no \GRet{}, os conflitos de teste seguirão o JUICE e a baseline B1 aproxima-se do GPTCoach. O que muda é o cenário: um KG pessoal e temporal de telemetria, em vez de grafos enciclopédicos, e conflitos entre o relato do atleta, os sensores e as regras de treino. Dos conteúdos lecionados, usaremos RDF, OWL, SPARQL e o SOSA, a teoria da decisão e a incerteza epistémica, que perguntar ao atleta permite reduzir, e a ideia, dada em Processamento de Linguagem Natural, de que comunicar é uma sequência de decisões (responder, perguntar ou abster-se).
+\paragraph{Checkpoints.} \textbf{19 nov 2026:} ontologia, conversor para RDF e KG com os treinos do atleta, e primeiras perguntas de avaliação. \textbf{3 dez 2026:} o treinador já a responder sobre o KG e a detetar conflitos, as baselines e os primeiros resultados; a decisão sob incerteza será ponderada até ao relatório final.
+
+\paragraph{Riscos.} Um só atleta, com lacunas: compensamos com os dados públicos e a extensão a colegas, e as lacunas testam as ações de perguntar e suspender a prescrição.
+
+\paragraph{Uso de IA generativa.} Usámos um assistente de IA (Claude) na redação; os autores verificaram e respondem por todo o conteúdo.
+
+\end{document}

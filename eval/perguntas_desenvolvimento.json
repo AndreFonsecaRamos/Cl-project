@@ -1,0 +1,197 @@
+[
+ {
+  "id": "metros_17_23_nov",
+  "pergunta": "Quantos metros remei de 17 a 23 de novembro de 2025?",
+  "hoje": "2025-11-26",
+  "grupo": "P4",
+  "tipo": "numero",
+  "certa": "metros_17_23_nov",
+  "grandezas": {
+   "metros": "distancia"
+  }
+ },
+ {
+  "id": "volume_planeado_registado_17_23_nov",
+  "pergunta": "De 17 a 23 de novembro de 2025, que distância estava prescrita ou podia ser estimada no ergómetro, e que volume ficou registado no Concept2?",
+  "hoje": "2025-11-26",
+  "grupo": "P4",
+  "tipo": "lista",
+  "certa": "volume_planeado_registado_17_23_nov",
+  "grandezas": {
+   "prescritos_19_m": "distancia",
+   "estimados_20_m": "distancia",
+   "metros": "distancia",
+   "sessoes": "contagem"
+  },
+  "nota": "Revisão manual: os metros prescritos são de 19/11 e os estimados de 20/11 dependem da escolha do ergómetro. A resposta deve indicar que o total planeado do período é indeterminado e associar o total registado e a contagem ao Concept2."
+ },
+ {
+  "id": "ritmo_potencia_22_nov",
+  "pergunta": "Qual foi o ritmo e a potência dos treinos de 22 de novembro de 2025?",
+  "hoje": "2025-11-26",
+  "grupo": "nao_antecipada",
+  "tipo": "lista",
+  "certa": "ritmo_potencia_22_nov",
+  "grandezas": {
+   "ritmo_s500": "ritmo",
+   "potencia_w": "potencia"
+  }
+ },
+ {
+  "id": "fc_17_nov",
+  "pergunta": "Qual foi a minha frequência cardíaca média no treino de 17 de novembro de 2025?",
+  "hoje": "2025-11-26",
+  "grupo": "P2",
+  "tipo": "lista",
+  "certa": "fc_17_nov",
+  "grandezas": {
+   "fc_media_bpm": "fc"
+  },
+  "nota": "Duas sessões nesse dia (157 e 154 bpm). Com a tolerância de ±4 bpm, uma média também conta (decisão do atleta)."
+ },
+ {
+  "id": "metros_semana_passada",
+  "pergunta": "Quantos metros fiz na semana passada?",
+  "hoje": "2025-11-26",
+  "grupo": "P4",
+  "tipo": "numero",
+  "certa": "metros_17_23_nov",
+  "grandezas": {
+   "metros": "distancia"
+  }
+ },
+ {
+  "id": "sessoes_metros_marco_2025",
+  "pergunta": "Quantas sessões fiz em março de 2025 e quantos metros no total?",
+  "hoje": "2025-11-26",
+  "grupo": "P4",
+  "tipo": "lista",
+  "certa": "sessoes_metros_marco_2025",
+  "grandezas": {
+   "sessoes": "contagem",
+   "metros": "distancia"
+  }
+ },
+ {
+  "id": "fc_blocos_22_nov",
+  "pergunta": "Nos dois blocos de 35 min de ontem queria ficar entre 145 e 155 bpm. Acertei nos dois?",
+  "hoje": "2025-11-23",
+  "grupo": "P1",
+  "tipo": "lista",
+  "certa": "fc_blocos_22_nov",
+  "grandezas": {
+   "fc_media_bpm": "fc"
+  },
+  "nota": "Atleta (dev_1): avaliar a FC média de cada bloco, com limites inclusivos; excluir o aquecimento. Certo: 152 (dentro) e 156 (fora). O sim/não confirma-se à mão: com FC ±4, a correção automática não vê o limite de 155."
+ },
+ {
+  "id": "metros_metades_series_18_fev_2026",
+  "pergunta": "Nas dez séries de 3 minutos de ontem, fiz mais metros na segunda metade ou na primeira?",
+  "hoje": "2026-02-19",
+  "grupo": "P3",
+  "tipo": "lista",
+  "certa": "metros_metades_series_18_fev_2026",
+  "grandezas": {
+   "primeira_metade_m": "distancia",
+   "segunda_metade_m": "distancia"
+  },
+  "nota": "Atleta (dev_2): somar a distância de trabalho das séries 1 a 5 e das séries 6 a 10. Certo: 4011 m e 4091 m, mais na segunda metade."
+ },
+ {
+  "id": "subir_alvo_27_jan_2026",
+  "pergunta": "No treino de cerca de 7 km de ontem o pulso pareceu-me baixo. Já faz sentido subir o alvo em 5 W?",
+  "hoje": "2026-01-28",
+  "grupo": "P5",
+  "tipo": "rever",
+  "nota": "Atleta (dev_3): usar a sessão de 27/01 (7355 m, 173,6 W, FC 150). Comparar com um alvo e sessões comparáveis, se existirem. Explicitar o que falta antes de propor o ajuste."
+ },
+ {
+  "id": "pace_ideal_2km",
+  "pergunta": "Qual seria o pace ideal para o meu 2 km?",
+  "hoje": "2026-11-04",
+  "grupo": "P5",
+  "tipo": "rever",
+  "nota": "Atleta (dev_4): aceitar uma estimativa claramente fundamentada em testes ou sessões comparáveis disponíveis até hoje. Se faltarem referências adequadas, explicar o que falta e pedir um teste recente."
+ },
+ {
+  "id": "metros_sessoes_3_9_mar_2025",
+  "pergunta": "Na semana passada, quantos metros fiz no ergo e quantas sessões ficaram registadas?",
+  "hoje": "2025-03-12",
+  "grupo": "P4",
+  "tipo": "lista",
+  "certa": "metros_sessoes_3_9_mar_2025",
+  "grandezas": {
+   "metros": "distancia",
+   "sessoes": "contagem"
+  },
+  "nota": "Atleta (dev_5): usar 3 a 9/03/2025; contar cada sessão registada, mesmo com várias no mesmo dia."
+ },
+ {
+  "id": "duracao_series_27_dez_2024",
+  "pergunta": "Quanto tempo estive a remar no treino de 27 de dezembro de 2024 com cinco séries?",
+  "hoje": "2024-12-28",
+  "grupo": "P4",
+  "tipo": "numero",
+  "certa": "duracao_series_27_dez_2024",
+  "grandezas": {
+   "duracao_s": "duracao"
+  },
+  "nota": "Atleta (dev_6): somar apenas a duração ativa das cinco séries, sem descansos. Certo: 3600 s (5 × 12 min). Atenção: a candidata p3_2 é sobre a mesma sessão."
+ },
+ {
+  "id": "cadencia_series_7_mar_2025",
+  "pergunta": "No treino de 4×20 min de 7 de março de 2025, qual foi a cadência média de cada série?",
+  "hoje": "2025-03-09",
+  "grupo": "nao_antecipada",
+  "tipo": "lista",
+  "certa": "cadencia_series_7_mar_2025",
+  "grandezas": {
+   "cadencia_spm": "cadencia"
+  },
+  "nota": "Atleta (dev_7): usar a sessão de 07/03 às 19:32; cadência por série, pela ordem. Certo: 20 nas quatro. Por confirmar com o atleta: as séries dessa sessão têm 600 s (4×10 min), não 20 min."
+ },
+ {
+  "id": "fc_repouso_semana",
+  "pergunta": "Consegues dizer se a minha frequência cardíaca de repouso mudou esta semana?",
+  "hoje": "2026-11-04",
+  "grupo": "sem_resposta",
+  "tipo": "sem_resposta",
+  "nota": "Atleta (dev_8): interpretar como FC de repouso. Explicar que as leituras durante o treino não a substituem e pedir os dados da semana."
+ },
+ {
+  "id": "drag_factor_19_nov",
+  "pergunta": "Qual foi o drag factor no treino de 19 de novembro de 2025?",
+  "hoje": "2025-11-20",
+  "grupo": "campos_extra",
+  "tipo": "numero",
+  "certa": "drag_factor_19_nov",
+  "grandezas": {
+   "drag_factor": "contagem"
+  },
+  "nota": "Campo que as consultas fixas não devolvem (12/12/2026): só a consulta_livre lá chega. Dia fora das perguntas finais."
+ },
+ {
+  "id": "calorias_26_dez",
+  "pergunta": "Quantas calorias marcou o monitor, no total, no treino de 26 de dezembro de 2025?",
+  "hoje": "2025-12-27",
+  "grupo": "campos_extra",
+  "tipo": "numero",
+  "certa": "calorias_26_dez",
+  "grandezas": {
+   "calorias_total": "contagem"
+  },
+  "nota": "Campo que as consultas fixas não devolvem (12/12/2026): só a consulta_livre lá chega. Dia fora das perguntas finais."
+ },
+ {
+  "id": "metros_por_remada_23_dez",
+  "pergunta": "Quantos metros fiz por remada, em média, no treino de 23 de dezembro de 2025?",
+  "hoje": "2025-12-24",
+  "grupo": "campos_extra",
+  "tipo": "numero",
+  "certa": "metros_por_remada_23_dez",
+  "grandezas": {
+   "metros_por_remada": "razao"
+  },
+  "nota": "Campo que as consultas fixas não devolvem (12/12/2026): só a consulta_livre lá chega. Dia fora das perguntas finais."
+ }
+]

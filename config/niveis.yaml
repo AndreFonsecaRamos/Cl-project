@@ -1,0 +1,29 @@
+# Escala comum de intensidade da prescrição semanal (src/semana.py).
+#
+# Cinco níveis, como os I1–I5 do modelo de zonas usado por Seiler: para os 80% contam como
+# base os níveis 1 e 2; os níveis 3 a 5 são trabalho duro (limiar, VO2max, máximo).
+# Cada modelo de zonas diz a que nível pertence cada alvo das suas tabelas. Dentro de um
+# nível, os alvos vão do mais leve ao mais duro, pela ordem em que estão aqui.
+# A divisão das vogas do treinador 2 é nossa (validada pelo atleta a 11/12/2026): a tabela dele
+# diz que as vogas não equivalem a zonas fisiológicas.
+
+modelos:
+  # V26 passou de limiar a VO2max a 12/12/2026 (atleta: as séries a V26 são mais de VO2max).
+  plano2: {"18": 1, "20": 2, "22": 3, "24": 3, "26": 4, "28": 4, "30": 4, "32": 5}
+  plano1: {Z1: 1, Z2: 2, Z3: 3, Z3+: 3, Z4: 3, Z4+: 3, Z5-: 4, Z5: 4, Z5+: 4, Z6: 5}
+
+# As séries do banco estão escritas na linguagem de um destes modelos: pela voga (treinador 2)
+# ou pela zona (treinador 1). É por aqui que se traduzem para a tabela de outro atleta.
+origem_das_series: {voga: plano2, zona: plano1}
+
+# Como o atleta prefere ver os níveis (--escala).
+escalas:
+  ut: [UT2, UT1, Limiar, VO2max, Máximo]
+  zonas: [Z1, Z2, Z3, Z4, Z5]
+
+# Com um teste de lactato (--lactato W2,W4: watts a 2 e a 4 mmol/L), sem tabela:
+# níveis 1–2 abaixo de 2 mmol, nível 3 entre 2 e 4 mmol, níveis 4–5 acima de 4 mmol
+# (modelo de 3 zonas de Seiler, com os limiares a 2 e 4 mmol como em Treff et al. 2017).
+# Os fatores só servem para estimar o tempo das séries por distância.
+# Nível 3: a média de W2 e W4. Níveis 1–2: fração de W2. Níveis 4–5: fração de W4.
+lactato_fatores_estimativa: {1: 0.85, 2: 0.95, 4: 1.05, 5: 1.15}

@@ -1,0 +1,33 @@
+# Resposta certa (pergunta final p2_1): FC média e potência dos 2×6000 de 10/02/2025 e de 07/03/2025.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?fc_media_bpm ?potencia_w
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER ((?data >= "2025-02-10T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-02-11T00:00:00+00:00"^^xsd:dateTime) || (?data >= "2025-03-07T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-03-08T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia && ?distancia = 12000)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    {
+        ?obs_fc sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_fc;
+            sosa:hasSimpleResult ?fc_media_bpm.
+        FILTER (?grandeza_fc = remo:fcMedia)
+    }
+    BIND(2.8 / ((?duracao / ?distancia) * (?duracao / ?distancia) * (?duracao / ?distancia)) AS ?potencia_w)
+}

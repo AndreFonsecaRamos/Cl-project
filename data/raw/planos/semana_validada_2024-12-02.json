@@ -1,0 +1,51 @@
+{
+  "versao": 1,
+  "atleta": "atleta_A",
+  "linha_tabela_confirmada": "Atleta",
+  "convencoes": {
+    "descanso": "Parado, salvo indicação explícita contrária.",
+    "forca": "Se prevista, assumir realizada por indicação geral do atleta; não é observação Concept2.",
+    "alternativas": "Modalidades separadas por // são alternativas, não volumes a somar.",
+    "potencia": "2.8 / (tempo_s / distancia_m)^3; calculada pelo ritmo médio, não medida diretamente.",
+    "ss": "Steady state; atleta identifica como UT2, aproximadamente 140–160 bpm, sem impor limites formais.",
+    "zonas": "Não atribuir zona fisiológica automaticamente a partir da tabela de watts por cadência."
+  },
+  "semana": {
+    "inicio": "2024-12-02",
+    "fim": "2024-12-08",
+    "fuso_horario": "Europe/Lisbon"
+  },
+  "validacao": "Revisão dia a dia em 2026-12-07",
+  "tabela_em_vigor": {
+    "ficheiro": "plano1/AAC 24_25 - Zonas  (watts) act11nov.pdf",
+    "linha": "Atleta",
+    "alvos_w_por_zona": {
+      "Z1": 175,
+      "Z2": 200,
+      "Z3": 215,
+      "Z3+": 225
+    },
+    "tolerancias_w_por_zona": {
+      "Z1": 7,
+      "Z2": 5,
+      "Z3": 3,
+      "Z3+": 3
+    },
+    "data": "2024-11-11"
+  },
+  "dias": [
+    {
+      "data": "2024-12-02",
+      "prescrito": {
+        "fonte": "plano1/E.S.AAC 24_25 S46-S49.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Força FHB1",
+        "forca_prevista": true
+      }
+    }
+  ],
+  "pendencias": [
+    "FHB1: plano específico de força; protocolo não disponível."
+  ],
+  "modelo_id": "plano1"
+}

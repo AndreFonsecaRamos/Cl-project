@@ -1,0 +1,16 @@
+# Resposta certa (pergunta gerada): registos da semana de 06/01/2025 a 12/01/2025.
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(DISTINCT ?sessao) AS ?registos)
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?data >= "2025-01-06T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-01-13T00:00:00+00:00"^^xsd:dateTime))
+    }
+}

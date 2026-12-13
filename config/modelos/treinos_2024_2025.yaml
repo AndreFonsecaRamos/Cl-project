@@ -1,0 +1,24 @@
+id: plano1
+nome: Treinador da época 2024/2025
+tipo: alvos_por_zona
+descricao: Alvos de potência para manter; não são limites de classificação.
+atleta: atleta_A
+# Último dia em que a última tabela vale (para a tabelaAplicada das sessões).
+# Fim da época, confirmado pelo atleta a 11/12/2026: entre épocas não vale nenhuma tabela.
+ate: '2025-06-28'
+versoes:
+  - desde: '2024-11-11'
+    fonte: AAC 24_25 - Zonas  (watts) act11nov.pdf
+    alvos: {Z1: 175, Z2: 200, Z3: 215, Z3+: 225}
+    tolerancias_w: {Z1: 7, Z2: 5, Z3: 3, Z3+: 3}
+  - desde: '2024-12-09'
+    fonte: AAC 24_25 - Zonas  (watts) act09Dez.pdf
+    alvos: {Z1: 175, Z2: 200, Z3: 215, Z3+: 225, Z4+: 260}
+    tolerancias_w: {Z1: 7, Z2: 5, Z3: 3, Z3+: 3}
+  # Só o mês é conhecido (mesReferencia): os dias desse mês ficam sem tabela aplicada.
+  - mes: '2025-01'
+    # A fonte só diz o mês; o atleta confirmou a 12/12/2026 que vale desde 1 de janeiro.
+    desde: '2025-01-01'
+    fonte: E.S.AAC 24_25 Zonas Treino C2_act._Jan25(ajuste).pdf
+    alvos: {Z1: 180, Z2: 195, Z3: 220, Z4: 240, Z4+: 260, Z5-: 300, Z5: 315, Z5+: 320, Z6: 350}
+    tolerancias_w: {Z1: 10, Z2: 5}

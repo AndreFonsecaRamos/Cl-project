@@ -1,0 +1,60 @@
+# Resposta certa (pergunta final p3_3): 3×3000 de 03/11/2026: ritmo e FC da série mais rápida, e a FC mais alta das séries.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?ritmo_s500 ?fc_serie_bpm ?fc_maxima_bpm
+WHERE {
+    {
+        SELECT ?ritmo_s500 ?fc_serie_bpm
+        WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2026-11-03T00:00:00+00:00"^^xsd:dateTime && ?data < "2026-11-04T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_duracao sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_duracao;
+            sosa:hasSimpleResult ?duracao.
+        FILTER (?grandeza_duracao = remo:duracaoAtivaS)
+    }
+    {
+        ?obs_fc sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_fc;
+            sosa:hasSimpleResult ?fc_serie_bpm.
+        FILTER (?grandeza_fc = remo:fcMedia)
+    }
+    BIND(500 * ?duracao / ?distancia AS ?ritmo_s500)
+        }
+        ORDER BY ?ritmo_s500
+        LIMIT 1
+    }
+    {
+        SELECT (MAX(?fc) AS ?fc_maxima_bpm)
+        WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2026-11-03T00:00:00+00:00"^^xsd:dateTime && ?data < "2026-11-04T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_fc sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_fc;
+            sosa:hasSimpleResult ?fc.
+        FILTER (?grandeza_fc = remo:fcMedia)
+    }
+        }
+    }
+}

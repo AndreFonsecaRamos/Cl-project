@@ -1,0 +1,27 @@
+# Resposta certa: Metros por remada no treino de 23/12/2025 (distância a dividir pelas remadas).
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?metros_por_remada
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data.
+        FILTER (?data >= "2025-12-23T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-12-24T00:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs_distancia sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_distancia;
+            sosa:hasSimpleResult ?distancia.
+        FILTER (?grandeza_distancia = remo:distancia)
+    }
+    {
+        ?obs_remadas sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_remadas;
+            sosa:hasSimpleResult ?remadas.
+        FILTER (?grandeza_remadas = remo:numeroRemadas)
+    }
+    BIND(?distancia / ?remadas AS ?metros_por_remada)
+}

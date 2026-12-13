@@ -1,0 +1,21 @@
+# Resposta certa (pergunta final nao_antecipada_2): Drag factor da sessão de séries de 20/12/2025.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?sessao ?drag_factor
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:temIntervalo ?serie.
+        FILTER ((?data >= "2025-12-20T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-12-21T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_drag sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_drag;
+            sosa:hasSimpleResult ?drag_factor.
+        FILTER (?grandeza_drag = remo:dragFactor)
+    }
+}

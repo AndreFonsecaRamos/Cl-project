@@ -1,0 +1,33 @@
+# Plano de um dia: descrição, força prevista, tabela de alvos e séries de ergo
+# (repetições, descanso e segmentos, com distância, duração, voga e zona).
+# Parâmetros: ?atleta, ?dia (xsd:date)
+# Usada em: conflitos (src/conflitos.py) e prescrição (src/prescricao.py)
+
+PREFIX remo: <http://example.org/remo#>
+
+SELECT ?plano ?descricao ?tabela ?forca ?modalidade ?duracao_plano ?alternativa
+       ?repeticoes ?blocos ?descanso ?ordem ?distancia_m ?duracao_s ?cadencia ?zona
+WHERE {
+    ?plano a remo:PlanoTreino;
+        remo:paraAtleta ?atleta;
+        remo:dataPlaneada ?dia;
+        remo:descricao ?descricao.
+    OPTIONAL { ?plano remo:tabelaAlvosPlaneada ?tabela. }
+    OPTIONAL { ?plano remo:forcaPrevista ?forca. }
+    OPTIONAL { ?plano remo:modalidadePlaneada ?modalidade. }
+    OPTIONAL { ?plano remo:duracaoPlaneadaS ?duracao_plano. }
+    OPTIONAL {
+        ?plano remo:temOpcaoPlaneada ?opcao.
+        ?opcao remo:repeticoesPlaneadas ?repeticoes;
+            remo:eAlternativa ?alternativa;
+            remo:temSegmentoPlaneado ?segmento.
+        OPTIONAL { ?opcao remo:blocosPlaneados ?blocos. }
+        OPTIONAL { ?opcao remo:descansoPlaneadoS ?descanso. }
+        ?segmento remo:ordemNoTreino ?ordem.
+        OPTIONAL { ?segmento remo:distanciaPlaneadaM ?distancia_m. }
+        OPTIONAL { ?segmento remo:duracaoPlaneadaS ?duracao_s. }
+        OPTIONAL { ?segmento remo:cadenciaPlaneadaSpm ?cadencia. }
+        OPTIONAL { ?segmento remo:zonaPlaneada ?zona. }
+    }
+}
+ORDER BY ?ordem

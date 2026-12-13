@@ -1,0 +1,22 @@
+# Resposta certa (pergunta gerada): cadenciaMedia do registo de 06/01/2025 (19:03).
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?sessao ?voga
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim.
+        FILTER ((?fim >= "2025-01-06T19:03:00+00:00"^^xsd:dateTime && ?fim < "2025-01-06T19:04:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_voga sosa:hasFeatureOfInterest ?sessao;
+            sosa:observedProperty ?grandeza_voga;
+            sosa:hasSimpleResult ?voga.
+        FILTER (?grandeza_voga = remo:cadenciaMedia)
+    }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "session_id": 108774534,
+    "field": "heart_rate.average",
+    "original_value": 88,
+    "corrected_value": null,
+    "reason": "Atleta confirmou que a FC média do resumo é inválida e pediu a sua exclusão. FC dos intervalos preservada.",
+    "date": "2026-11-18"
+  },
+  {
+    "session_id": 108774534,
+    "field": "workout.intervals[0].heart_rate.average",
+    "original_value": 154,
+    "corrected_value": null,
+    "reason": "FC invalidada pelo atleta. Avaliar a intensidade deste treino pela potencia, sem usar FC.",
+    "date": "2026-11-18"
+  }
+]

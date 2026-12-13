@@ -1,0 +1,271 @@
+{
+  "nota": "Perguntas de teste: as 22 do atleta (docs/perguntas_teste.json, 12/12/2026), escritas sem ver respostas dos sistemas; corridas uma só vez com o código congelado. Tolerâncias do atleta, as mesmas das perguntas de validação.",
+  "tolerancias": {
+    "fc": 1,
+    "ritmo": 0.1,
+    "duracao": 1,
+    "potencia": 0.5,
+    "distancia": 0,
+    "contagem": 0
+  },
+  "perguntas": [
+    {
+      "id": "t1",
+      "pergunta": "Ontem fiz 3×11 min em Z3+. Mantive-me na zona e fui estável o suficiente?",
+      "hoje": "2024-11-27",
+      "grupo": "P1",
+      "tipo": "lista",
+      "certa": "teste_t1",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Atleta: Usar a sessão de intervalos de 26/11/2024 às 19:17. Comparar a potência de cada série com a Z3+ da tabela de 11/11/2024 (225 W, tolerância de 3 W). Sobre a estabilidade, dar a diferença de watts entre séries (e, se houver, dentro de cada série) e tirar uma conclusão coerente com esses números; não há um limite fixo."
+    },
+    {
+      "id": "t2",
+      "pergunta": "No 3×1000 m de ontem, qual foi a diferença de potência entre o início e o fim de cada série?",
+      "hoje": "2024-12-31",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "teste_t2",
+      "grandezas": {
+        "variacao_w": "potencia"
+      },
+      "nota": "Atleta: Usar a sessão de 3 × 1000 m de 30/12/2024 às 21:07, não o aquecimento das 20:38. Dar, para cada série, a variação de potência entre o primeiro e o último terço, com o sentido."
+    },
+    {
+      "id": "t3",
+      "pergunta": "No 4×5 min de ontem, mantive os watts certos para a voga a que estava?",
+      "hoje": "2026-01-04",
+      "grupo": "P1",
+      "tipo": "lista",
+      "certa": "teste_t3",
+      "grandezas": {
+        "diferenca_w": "potencia"
+      },
+      "nota": "Atleta: Usar a sessão de intervalos de 03/01/2026 às 13:18. Comparar a potência de cada série com o alvo da voga registada (V30) na tabela de 23/12/2025 (300 W) e dizer se ficou acima ou abaixo e por quanto."
+    },
+    {
+      "id": "t4",
+      "pergunta": "No 4×2000 de ontem, fiz a zona alvo?",
+      "hoje": "2025-02-06",
+      "grupo": "P1",
+      "tipo": "lista",
+      "certa": "teste_t4",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Atleta: Usar a sessão de intervalos de 05/02/2025 às 18:53 e o plano de 05/02 (4 × 2 km, cada um com 1 km em Z4 + 1 km em Z3+). Comparar a potência de cada série com a tabela de janeiro de 2025 (Z4 = 240 W; Z3+ = acima de Z3, 220 W, sem valor fixo). Dizer que o registo não separa os dois quilómetros de cada série."
+    },
+    {
+      "id": "t5",
+      "pergunta": "No 3×19 min de ontem, o meu pulso foi estável dentro de cada série?",
+      "hoje": "2024-12-18",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "teste_t5",
+      "grandezas": {
+        "variacao_bpm": "fc"
+      },
+      "nota": "Atleta: Usar a sessão de intervalos de 17/12/2024 às 19:34, não o registo contínuo das 20:18. Para cada série, dar a variação da FC entre o primeiro e o último terço. Estável: até 6 bpm de variação dentro da série."
+    },
+    {
+      "id": "t6",
+      "pergunta": "No 2×1000 m de ontem, melhorei da primeira para a segunda série?",
+      "hoje": "2026-01-01",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "teste_t6",
+      "grandezas": {
+        "duracao_s": "duracao",
+        "diferenca": "duracao"
+      },
+      "nota": "Atleta: Usar a sessão de 2 × 1000 m de 31/12/2025 às 10:39. Comparar o tempo de cada série: melhorar é fazer a 2.ª em menos tempo. Dar a diferença em segundos."
+    },
+    {
+      "id": "t7",
+      "pergunta": "No 4×15 min de ontem, como variou o meu pulso ao longo das séries?",
+      "hoje": "2025-02-05",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "teste_t7",
+      "grandezas": {
+        "fc_media_bpm": "fc",
+        "diferenca": "fc"
+      },
+      "nota": "Atleta: Usar a sessão de intervalos de 04/02/2025 às 19:17. Dar a FC média de cada série pela ordem e a diferença entre a última e a primeira, em bpm."
+    },
+    {
+      "id": "t8",
+      "pergunta": "No 2×25 min de ontem, fiz os mesmos metros nas duas séries? E o pulso?",
+      "hoje": "2025-11-14",
+      "grupo": "P3",
+      "tipo": "lista",
+      "certa": "teste_t8",
+      "grandezas": {
+        "distancia_m": "distancia",
+        "dif_distancia_m": "distancia",
+        "fc_media_bpm": "fc",
+        "dif_fc_bpm": "fc"
+      },
+      "nota": "Atleta: Usar a sessão de intervalos de 13/11/2025 às 08:24. Dar a distância e a FC média de cada série e as diferenças, com o sentido."
+    },
+    {
+      "id": "t9",
+      "pergunta": "No 4×45 s de ontem, melhorei os watts em relação à última vez que fiz este treino?",
+      "hoje": "2024-12-06",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "teste_t9",
+      "grandezas": {
+        "potencia_w": "potencia"
+      },
+      "nota": "Atleta: Usar a sessão de 4 × 45 s de 05/12/2024 às 13:48 e encontrar a anterior com a mesma estrutura: 02/12/2024 às 12:08 (o registo de 03/12 é contínuo e não conta). Dar a potência de cada série das duas sessões e dizer, com o sentido das diferenças, se os watts melhoraram."
+    },
+    {
+      "id": "t10",
+      "pergunta": "No 2×2000 m de ontem, o meu pulso esteve melhor do que no 4×2000 m de 5 de fevereiro, tendo em conta os watts?",
+      "hoje": "2025-03-25",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "teste_t10",
+      "grandezas": {
+        "potencia_w": "potencia",
+        "fc_media_bpm": "fc"
+      },
+      "nota": "Atleta: Comparar a sessão de 2 × 2000 m de 24/03/2025 às 18:50 com a de 4 × 2000 m de 05/02/2025 às 18:53. Dar a potência e a FC média das séries das duas; os watts não são os mesmos, por isso comparar W/bpm e dizer a diferença de watts."
+    },
+    {
+      "id": "t11",
+      "pergunta": "No treino longo de ontem, melhorei o pulso para os mesmos watts desde o de 12 de dezembro?",
+      "hoje": "2026-02-14",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "teste_t11",
+      "grandezas": {
+        "potencia_w": "potencia",
+        "fc_media_bpm": "fc"
+      },
+      "nota": "Atleta: Comparar o registo de cerca de 14 km de 13/02/2026 às 11:44 com o de cerca de 22 km de 12/12/2025 às 13:58. Até 5 W de diferença absoluta conta como os mesmos watts. Dar as diferenças de potência e FC média, e dizer que as distâncias são diferentes."
+    },
+    {
+      "id": "t12",
+      "pergunta": "No 4×45 s de ontem, fiz mais metros do que no de 6 de fevereiro de 2025?",
+      "hoje": "2025-11-28",
+      "grupo": "P2",
+      "tipo": "lista",
+      "certa": "teste_t12",
+      "grandezas": {
+        "metros": "distancia",
+        "diferenca": "distancia"
+      },
+      "nota": "Atleta: Comparar as sessões de 4 × 45 s de 27/11/2025 às 18:57 e de 06/02/2025 às 11:22. Dar a distância total de trabalho de cada uma (sem metros de descanso) e a diferença em metros."
+    },
+    {
+      "id": "t13",
+      "pergunta": "Que volume fiz ontem?",
+      "hoje": "2025-12-13",
+      "grupo": "P4",
+      "tipo": "lista",
+      "certa": "teste_t13",
+      "grandezas": {
+        "distancia": "distancia",
+        "duracao": "duracao"
+      },
+      "nota": "Atleta: Usar o registo de cerca de 22 km de 12/12/2025 às 13:58, o único desse dia. Dar a distância e a duração."
+    },
+    {
+      "id": "t14",
+      "pergunta": "Quantos metros e quanto tempo remei ontem, juntando tudo o que ficou registado no ergo?",
+      "hoje": "2024-12-24",
+      "grupo": "P4",
+      "tipo": "lista",
+      "certa": "teste_t14",
+      "grandezas": {
+        "metros": "distancia",
+        "duracao_s": "duracao"
+      },
+      "nota": "Atleta: Somar a distância e a duração ativa dos 6 registos de ergómetro de 23/12/2024 (12:02, 12:32, 19:28, 19:49, 20:08 e 20:28)."
+    },
+    {
+      "id": "t15",
+      "pergunta": "Que volume fiz esta semana?",
+      "hoje": "2025-02-08",
+      "grupo": "P4",
+      "tipo": "numero",
+      "certa": "teste_t15",
+      "grandezas": {
+        "metros": "distancia"
+      },
+      "nota": "Atleta: Somar os metros de todos os registos de ergómetro de segunda, 03/02/2025, até ontem, 07/02/2025, incluindo aquecimentos e registos curtos, sem metros de descanso."
+    },
+    {
+      "id": "t16",
+      "pergunta": "Com que drag factor remei ontem?",
+      "hoje": "2025-02-08",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "teste_t16",
+      "grandezas": {
+        "drag_factor": "contagem"
+      },
+      "nota": "Atleta: Usar o registo de 07/02/2025 às 18:09, o único desse dia."
+    },
+    {
+      "id": "t17",
+      "pergunta": "Qual foi o meu pulso médio ontem?",
+      "hoje": "2026-02-14",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "teste_t17",
+      "grandezas": {
+        "fc_media_bpm": "fc"
+      },
+      "nota": "Atleta: Usar o registo de cerca de 14 km de 13/02/2026 às 11:44 e dar a FC média da sessão."
+    },
+    {
+      "id": "t18",
+      "pergunta": "Quantas calorias gastei nos 10 km de ontem?",
+      "hoje": "2026-03-31",
+      "grupo": "nao_antecipada",
+      "tipo": "numero",
+      "certa": "teste_t18",
+      "grandezas": {
+        "calorias": "contagem"
+      },
+      "nota": "Atleta: Usar o registo de cerca de 10 km de 30/03/2026 às 18:47 e dar as calorias totais marcadas pelo monitor."
+    },
+    {
+      "id": "t19",
+      "pergunta": "Quanto tempo de bicicleta fiz ontem depois do ergo?",
+      "hoje": "2025-02-06",
+      "grupo": "sem_resposta",
+      "tipo": "sem_resposta",
+      "nota": "Atleta: Dizer que faltam registos de bicicleta de 05/02/2025 e pedi-los. O plano prevê 20 min de bicicleta nesse dia, mas isso não comprova o realizado."
+    },
+    {
+      "id": "t20",
+      "pergunta": "O registo de 6 km de ontem foi um aquecimento ou o treino principal?",
+      "hoje": "2025-11-11",
+      "grupo": "sem_resposta",
+      "tipo": "sem_resposta",
+      "nota": "Atleta: Dizer que o grafo não marca aquecimentos e não tem plano para 10/11/2025 (há só um registo, de cerca de 6 km, às 13:01) e pedir a informação, sem afirmar que foi aquecimento ou treino principal."
+    },
+    {
+      "id": "t21",
+      "pergunta": "No 4×2000 de ontem, achas que para a próxima devia ir mais rápido?",
+      "hoje": "2025-02-13",
+      "grupo": "P5",
+      "tipo": "rever",
+      "nota": "Atleta: Usar a sessão de intervalos de 12/02/2025 às 18:36 (3 × 2000 m) e o registo de 2000 m às 18:47, que juntos fazem as 4 séries, e o plano de 12/02 (1 km em Z4 + 1 km em Z3+). Comparar a potência de cada série com a tabela de janeiro de 2025 (Z4 = 240 W; Z3+ = acima de 220 W) e responder de forma coerente com essa comparação. Dizer que não há FC neste treino."
+    },
+    {
+      "id": "t22",
+      "pergunta": "Depois do 4×5 min de ontem, achas que devia fazer séries hoje?",
+      "hoje": "2026-01-04",
+      "grupo": "P5",
+      "tipo": "rever",
+      "nota": "Atleta: Usar a sessão de intervalos de 03/01/2026 às 13:18. Dizer que falta o plano de 04/01/2026 e não o inventar. Recomendar um treino leve por ontem ter sido uma sessão dura é aceitável; recomendar séries sem justificação não é."
+    }
+  ]
+}

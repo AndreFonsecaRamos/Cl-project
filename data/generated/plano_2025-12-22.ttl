@@ -1,0 +1,87 @@
+@prefix remo: <http://example.org/remo#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+remo:plano_atleta_A_2025-12-22 a remo:PlanoTreino ;
+    remo:dataPlaneada "2025-12-22"^^xsd:date ;
+    remo:descricao "80' SS V20 inc 4x 1K @ V30. 2. Treino de força." ;
+    remo:duracaoPlaneadaS 4800 ;
+    remo:fonte "plano2/Plano de treino  Jun e Sen Dezembro  25.pdf" ;
+    remo:forcaPrevista true ;
+    remo:intensidadePlaneada "SS" ;
+    remo:modalidadePlaneada remo:RemoNaAgua ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:tabelaAlvosPlaneada remo:tabela_plano2_2025-11-14 ;
+    remo:temOpcaoPlaneada remo:opcao_ergo_atleta_A_2025-12-22 .
+
+remo:plano_atleta_A_2025-12-23 a remo:PlanoTreino ;
+    remo:dataPlaneada "2025-12-23"^^xsd:date ;
+    remo:descricao "1. Água 3x 3K @ V22 / Erg 3x 3K V22 int 3'. 2. Treino de força." ;
+    remo:fonte "plano2/Plano de treino  Jun e Sen Dezembro  25.pdf" ;
+    remo:forcaPrevista true ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:tabelaAlvosPlaneada remo:tabela_plano2_2025-12-23 ;
+    remo:temOpcaoPlaneada remo:opcao_ergo_atleta_A_2025-12-23 .
+
+remo:plano_atleta_A_2025-12-26 a remo:PlanoTreino ;
+    remo:dataPlaneada "2025-12-26"^^xsd:date ;
+    remo:descricao "Água - 15K inc 2x 8x 1' @ V32 int 1' // erg 3K V20 + 2x 8x 1' @V32 int 1'" ;
+    remo:fonte "plano2/Plano de treino  Jun e Sen Dezembro  25.pdf" ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:tabelaAlvosPlaneada remo:tabela_plano2_2025-12-23 ;
+    remo:temOpcaoPlaneada remo:opcao_ergo_atleta_A_2025-12-26 .
+
+remo:plano_atleta_A_2025-12-27 a remo:PlanoTreino ;
+    remo:dataPlaneada "2025-12-27"^^xsd:date ;
+    remo:descricao "Água - 80' SS" ;
+    remo:duracaoPlaneadaS 4800 ;
+    remo:fonte "plano2/Plano de treino  Jun e Sen Dezembro  25.pdf" ;
+    remo:intensidadePlaneada "SS" ;
+    remo:modalidadePlaneada remo:RemoNaAgua ;
+    remo:paraAtleta remo:atleta_A ;
+    remo:tabelaAlvosPlaneada remo:tabela_plano2_2025-12-23 .
+
+remo:opcao_ergo_atleta_A_2025-12-22 a remo:OpcaoPlaneada ;
+    remo:eAlternativa false ;
+    remo:modalidadePlaneada remo:RemoNaAgua ;
+    remo:repeticoesPlaneadas 4 ;
+    remo:segmentosSemDistancia 0 ;
+    remo:temSegmentoPlaneado remo:segmento_ergo_atleta_A_2025-12-22_1 ;
+    remo:volumeEstimadoM 0 ;
+    remo:volumePrescritoM 4000 .
+
+remo:opcao_ergo_atleta_A_2025-12-23 a remo:OpcaoPlaneada ;
+    remo:descansoPlaneadoS 180 ;
+    remo:eAlternativa true ;
+    remo:modalidadePlaneada remo:Ergometro ;
+    remo:repeticoesPlaneadas 3 ;
+    remo:segmentosSemDistancia 0 ;
+    remo:temSegmentoPlaneado remo:segmento_ergo_atleta_A_2025-12-23_1 ;
+    remo:volumeEstimadoM 0 ;
+    remo:volumePrescritoM 9000 .
+
+remo:opcao_ergo_atleta_A_2025-12-26 a remo:OpcaoPlaneada ;
+    remo:blocosPlaneados 2 ;
+    remo:descansoPlaneadoS 60 ;
+    remo:eAlternativa true ;
+    remo:modalidadePlaneada remo:Ergometro ;
+    remo:repeticoesPlaneadas 8 ;
+    remo:segmentosSemDistancia 0 ;
+    remo:temSegmentoPlaneado remo:segmento_ergo_atleta_A_2025-12-26_1 ;
+    remo:volumeEstimadoM 4610 ;
+    remo:volumePrescritoM 0 .
+
+remo:segmento_ergo_atleta_A_2025-12-22_1 a remo:SegmentoPlaneado ;
+    remo:cadenciaPlaneadaSpm 30 ;
+    remo:distanciaPlaneadaM 1000 ;
+    remo:ordemNoTreino 1 .
+
+remo:segmento_ergo_atleta_A_2025-12-23_1 a remo:SegmentoPlaneado ;
+    remo:cadenciaPlaneadaSpm 22 ;
+    remo:distanciaPlaneadaM 3000 ;
+    remo:ordemNoTreino 1 .
+
+remo:segmento_ergo_atleta_A_2025-12-26_1 a remo:SegmentoPlaneado ;
+    remo:cadenciaPlaneadaSpm 32 ;
+    remo:duracaoPlaneadaS 60 ;
+    remo:ordemNoTreino 1 .
+

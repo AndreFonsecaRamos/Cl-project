@@ -1,0 +1,144 @@
+{
+  "versao": 1,
+  "atleta": "atleta_A",
+  "linha_tabela_confirmada": "Atleta",
+  "convencoes": {
+    "descanso": "Parado, salvo indicação explícita contrária.",
+    "forca": "Se prevista, assumir realizada por indicação geral do atleta; não é observação Concept2.",
+    "alternativas": "Modalidades separadas por // são alternativas, não volumes a somar.",
+    "potencia": "2.8 / (tempo_s / distancia_m)^3; calculada pelo ritmo médio, não medida diretamente.",
+    "ss": "Steady state; atleta identifica como UT2, aproximadamente 140–160 bpm, sem impor limites formais.",
+    "zonas": "Não atribuir zona fisiológica automaticamente a partir da tabela de watts por cadência."
+  },
+  "semana": {
+    "inicio": "2025-02-03",
+    "fim": "2025-02-09",
+    "fuso_horario": "Europe/Lisbon"
+  },
+  "validacao": "Transcrição do PDF, só dos dias com relato do atleta; a leitura de cada dia foi revista com o atleta em 2026-12-07 (docs/relatos_revisao.md)",
+  "tabela_em_vigor": {
+    "ficheiro": "plano1/E.S.AAC 24_25 Zonas Treino C2_act._Jan25(ajuste).pdf",
+    "linha": "Atleta",
+    "alvos_w_por_zona": {
+      "Z1": 180,
+      "Z2": 195,
+      "Z3": 220,
+      "Z4": 240,
+      "Z4+": 260,
+      "Z5-": 300,
+      "Z5": 315,
+      "Z5+": 320,
+      "Z6": 350
+    },
+    "tolerancias_w_por_zona": {
+      "Z1": 10,
+      "Z2": 5
+    },
+    "nota_original": "Z1 (±10W) Z2 (±5W), restante respeitar intensidades. Aplicar DPR eficaz.",
+    "data": "2025-01"
+  },
+  "dias": [
+    {
+      "data": "2025-02-04",
+      "prescrito": {
+        "fonte": "plano1/E.S.AAC 24_25 S05-S09_v1.2.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Agua/ergo Z1/Z2; act.E1; 4x 15’ i2’; (5’@18/20/22). Nota da semana (S05 a S09): possibilidade de treino 2x dia, realizar 60’-75’ baixa intensidade Z1 (agua/bike/corrida/ergo).",
+        "opcao_ergo": {
+          "repeticoes": 4,
+          "segmentos": [
+            {
+              "duracao_s": 300,
+              "cadencia_rpm": 18
+            },
+            {
+              "duracao_s": 300,
+              "cadencia_rpm": 20
+            },
+            {
+              "duracao_s": 300,
+              "cadencia_rpm": 22
+            }
+          ],
+          "descanso_entre_series_s": 120
+        },
+        "nota": "Cada série com 5 min a V18, 5 min a V20 e 5 min a V22."
+      }
+    },
+    {
+      "data": "2025-02-05",
+      "prescrito": {
+        "fonte": "plano1/E.S.AAC 24_25 S05-S09_v1.2.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Ergo Z4/Z3+; Act.E2; 4x 2km i3’30’’; (1k_Z4/1k_Z3+); + Bike 20’ <Z1. Nota da semana (S05 a S09): possibilidade de treino 2x dia, realizar 60’-75’ baixa intensidade Z1 (agua/bike/corrida/ergo).",
+        "repeticoes": 4,
+        "segmentos": [
+          {
+            "distancia_m": 1000,
+            "zona": "Z4"
+          },
+          {
+            "distancia_m": 1000,
+            "zona": "Z3+"
+          }
+        ],
+        "descanso_entre_series_s": 210,
+        "nota": "Cada série com 1 km em Z4 e 1 km em Z3+; 3’30’’ de descanso; a bicicleta fica só na descrição."
+      }
+    },
+    {
+      "data": "2025-02-06",
+      "prescrito": {
+        "fonte": "plano1/E.S.AAC 24_25 S05-S09_v1.2.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Força FH-B1. Nota da semana (S05 a S09): possibilidade de treino 2x dia, realizar 60’-75’ baixa intensidade Z1 (agua/bike/corrida/ergo).",
+        "forca_prevista": true
+      }
+    },
+    {
+      "data": "2025-02-07",
+      "prescrito": {
+        "fonte": "plano1/E.S.AAC 24_25 S05-S09_v1.2.pdf",
+        "origem": "leitura_do_plano",
+        "descricao": "Agua/ergo Z1-Z5; act.E1; 2x 30’’ i3’; (1’Z5__8’/17’/26’). Nota da semana (S05 a S09): possibilidade de treino 2x dia, realizar 60’-75’ baixa intensidade Z1 (agua/bike/corrida/ergo).",
+        "opcao_ergo": {
+          "repeticoes": 2,
+          "segmentos": [
+            {
+              "duracao_s": 480
+            },
+            {
+              "duracao_s": 60,
+              "zona": "Z5"
+            },
+            {
+              "duracao_s": 480
+            },
+            {
+              "duracao_s": 60,
+              "zona": "Z5"
+            },
+            {
+              "duracao_s": 480
+            },
+            {
+              "duracao_s": 60,
+              "zona": "Z5"
+            },
+            {
+              "duracao_s": 180
+            }
+          ],
+          "descanso_entre_series_s": 180
+        },
+        "nota": "30’’ significa 30 minutos; esforços de 1 min em Z5 iniciam aos minutos 8, 17 e 26; sem alvo explícito nos restantes segmentos."
+      }
+    }
+  ],
+  "pendencias": [
+    "DPR: significado não confirmado.",
+    "FH-B1: plano específico de força; protocolo não disponível.",
+    "A tabela Jan25(ajuste) vale a partir de 1 de fevereiro de 2025 (em janeiro não se sabe o dia em que entrou em vigor)."
+  ],
+  "modelo_id": "plano1"
+}

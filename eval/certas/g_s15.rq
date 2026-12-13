@@ -1,0 +1,25 @@
+# Resposta certa (pergunta gerada): fc_media de cada série do treino de séries de 22/02/2025 (08:27).
+# Gerada por eval/gerar_perguntas_kg.py.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?ordem ?fc_media
+WHERE {
+    {
+        ?sessao a remo:SessaoIntervalos;
+            remo:dataInicio ?data;
+            remo:dataFim ?fim;
+            remo:temIntervalo ?serie.
+        ?serie remo:ordemNoTreino ?ordem.
+        FILTER ((?data >= "2025-02-22T00:00:00+00:00"^^xsd:dateTime && ?data < "2025-02-23T00:00:00+00:00"^^xsd:dateTime))
+    }
+    {
+        ?obs_fc_media sosa:hasFeatureOfInterest ?serie;
+            sosa:observedProperty ?grandeza_fc_media;
+            sosa:hasSimpleResult ?fc_media.
+        FILTER (?grandeza_fc_media = remo:fcMedia)
+    }
+}
+ORDER BY ?ordem

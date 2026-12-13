@@ -1,0 +1,394 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix remo: <http://example.org/remo#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+remo:Ergometro a remo:Modalidade ;
+    rdfs:comment "Modalidade de remo em ergómetro."@pt .
+
+remo:RemoNaAgua a remo:Modalidade ;
+    rdfs:comment "Modalidade de remo em barco."@pt .
+
+remo:SessaoDistanciaFixa a owl:Class ;
+    rdfs:comment "Sessão contínua com distância programada no monitor, independentemente do cumprimento."@pt ;
+    rdfs:subClassOf remo:SessaoContinua .
+
+remo:SessaoIntervalos a owl:Class ;
+    rdfs:comment "Sessão com séries e descansos programados."@pt ;
+    rdfs:subClassOf remo:Sessao .
+
+remo:SessaoTempoFixo a owl:Class ;
+    rdfs:comment "Sessão contínua com tempo programado no monitor, independentemente do cumprimento."@pt ;
+    rdfs:subClassOf remo:SessaoContinua .
+
+remo:blocosPlaneados a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:NUM ;
+    rdfs:comment "Número de blocos previstos."@pt ;
+    rdfs:domain remo:OpcaoPlaneada ;
+    rdfs:range xsd:integer .
+
+remo:cadenciaAlvo a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:NUM-PER-MIN ;
+    rdfs:comment "Cadência alvo em remadas por minuto."@pt ;
+    rdfs:domain remo:AlvoCadencia ;
+    rdfs:range xsd:decimal .
+
+remo:cadenciaMedia a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:NUM-PER-MIN ;
+    rdfs:comment "Cadência média em remadas por minuto."@pt .
+
+remo:cadenciaPlaneadaSpm a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:NUM-PER-MIN ;
+    rdfs:comment "Cadência prescrita do segmento, em remadas por minuto."@pt ;
+    rdfs:domain remo:SegmentoPlaneado ;
+    rdfs:range xsd:decimal .
+
+remo:caloriasTotais a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:KiloCAL ;
+    rdfs:comment "Energia indicada pelo Concept2, em kcal."@pt .
+
+remo:coberturaFcPct a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:PERCENT ;
+    rdfs:comment "Percentagem da duração de trabalho de uma sessão com séries que tem FC média nas séries. Só existe onde a fcMedia da sessão é calculada; mede-se contra a duração da sessão, não contra as remadas do ficheiro."@pt .
+
+remo:coberturaPotenciaFcPct a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:PERCENT ;
+    rdfs:comment "Percentagem do bloco coberta por leituras válidas de potência e frequência cardíaca."@pt .
+
+remo:codigoZona a owl:DatatypeProperty ;
+    rdfs:comment "Código da zona de treino."@pt ;
+    rdfs:domain remo:ZonaTreino ;
+    rdfs:range xsd:string .
+
+remo:dataFim a owl:DatatypeProperty ;
+    rdfs:comment "Data e hora original de fim da sessão fornecida pelo Concept2, em UTC."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range xsd:dateTime .
+
+remo:dataInicio a owl:DatatypeProperty ;
+    rdfs:comment "Data e hora estimada de início em UTC, calculada a partir do fim menos duração ativa e descansos registados; pausas não contabilizadas podem introduzir erro."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range xsd:dateTime .
+
+remo:dataPlaneada a owl:DatatypeProperty ;
+    rdfs:comment "Data civil do plano no fuso Europe/Lisbon."@pt ;
+    rdfs:domain remo:PlanoTreino ;
+    rdfs:range xsd:date .
+
+remo:descansoPlaneadoS a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:SEC ;
+    rdfs:comment "Descanso previsto entre séries, em segundos."@pt ;
+    rdfs:domain remo:OpcaoPlaneada ;
+    rdfs:range xsd:decimal .
+
+remo:descricao a owl:DatatypeProperty ;
+    rdfs:comment "Descrição textual."@pt ;
+    rdfs:range xsd:string .
+
+remo:desvioPadraoPotenciaW a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:W ;
+    rdfs:comment "Desvio-padrão da potência em watts; método de cálculo e âmbito a validar antes de utilizar."@pt ;
+    rdfs:range xsd:decimal .
+
+remo:distancia a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:M ;
+    rdfs:comment "Distância efetivamente remada durante o trabalho, em metros."@pt .
+
+remo:distanciaDescansoM a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:M ;
+    rdfs:comment "Distância remada durante descansos, em metros."@pt .
+
+remo:distanciaPlaneadaM a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:M ;
+    rdfs:comment "Distância prescrita do segmento, em metros."@pt ;
+    rdfs:domain remo:SegmentoPlaneado ;
+    rdfs:range xsd:decimal .
+
+remo:dragFactor a sosa:ObservableProperty ;
+    rdfs:comment "Fator de arrasto do ergómetro, adimensional."@pt .
+
+remo:duracaoAtivaS a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:SEC ;
+    rdfs:comment "Duração do trabalho sem descansos, em segundos."@pt .
+
+remo:duracaoPlaneadaS a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:SEC ;
+    rdfs:comment "Duração planeada, em segundos."@pt ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( remo:PlanoTreino remo:SegmentoPlaneado ) ] ;
+    rdfs:range xsd:decimal .
+
+remo:eAlternativa a owl:DatatypeProperty ;
+    rdfs:comment "Indica se a opção é alternativa a outra modalidade."@pt ;
+    rdfs:domain remo:OpcaoPlaneada ;
+    rdfs:range xsd:boolean .
+
+remo:fcMax a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:BEAT-PER-MIN ;
+    rdfs:comment "Frequência cardíaca máxima em bpm; pode existir sem média válida."@pt .
+
+remo:fcMedia a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:BEAT-PER-MIN ;
+    rdfs:comment "Frequência cardíaca média, em bpm. Nas séries, nos parciais e nas sessões contínuas é o valor do Concept2. Nas sessões com séries é calculada só dos períodos de trabalho: a média da FC de cada série, pesada pela duração da série, com a cobertura em coberturaFcPct."@pt .
+
+remo:fcMin a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:BEAT-PER-MIN ;
+    rdfs:comment "Frequência cardíaca mínima em bpm; pode existir sem média válida."@pt .
+
+remo:fcResumoConcept2 a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:BEAT-PER-MIN ;
+    rdfs:comment "FC média do resumo do Concept2, em bpm, tal como vem, em todas as sessões. Nas sessões com séries não é uma média: fica perto da FC no fim da última série."@pt .
+
+remo:fimBlocoS a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:SEC ;
+    rdfs:comment "Fim do bloco em segundos desde o início da sessão."@pt ;
+    rdfs:domain remo:BlocoContinuo ;
+    rdfs:range xsd:decimal .
+
+remo:fonte a owl:DatatypeProperty ;
+    rdfs:comment "Documento de origem do dado, plano ou tabela."@pt ;
+    rdfs:range xsd:string .
+
+remo:forcaPrevista a owl:DatatypeProperty ;
+    rdfs:comment "Indica se o plano prevê treino de força."@pt ;
+    rdfs:domain remo:PlanoTreino ;
+    rdfs:range xsd:boolean .
+
+remo:inicioBlocoS a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:SEC ;
+    rdfs:comment "Início do bloco em segundos desde o início da sessão."@pt ;
+    rdfs:domain remo:BlocoContinuo ;
+    rdfs:range xsd:decimal .
+
+remo:intensidadePlaneada a owl:DatatypeProperty ;
+    rdfs:comment "Intensidade prescrita, conforme a fonte."@pt ;
+    rdfs:domain remo:PlanoTreino ;
+    rdfs:range xsd:string .
+
+remo:mesReferencia a owl:DatatypeProperty ;
+    rdfs:comment "Mês de referência quando o dia de entrada em vigor é desconhecido."@pt ;
+    rdfs:domain remo:TabelaAlvos ;
+    rdfs:range xsd:gYearMonth .
+
+remo:modalidade a owl:ObjectProperty ;
+    rdfs:comment "Modalidade efetivamente realizada."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range remo:Modalidade .
+
+remo:modalidadePlaneada a owl:ObjectProperty ;
+    rdfs:comment "Modalidade prevista no plano ou opção."@pt ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( remo:PlanoTreino remo:OpcaoPlaneada ) ] ;
+    rdfs:range remo:Modalidade .
+
+remo:notaPlano a owl:DatatypeProperty ;
+    rdfs:comment "Informação complementar sobre o plano, incluindo ambiguidades documentadas."@pt ;
+    rdfs:domain remo:PlanoTreino ;
+    rdfs:range xsd:string .
+
+remo:numeroRemadas a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:NUM ;
+    rdfs:comment "Número de remadas."@pt .
+
+remo:ordemNoTreino a owl:DatatypeProperty ;
+    rdfs:comment "Posição (a partir de 1) na sequência respetiva: série, parcial ou segmento da opção planeada."@pt ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( remo:Intervalo remo:Parcial remo:SegmentoPlaneado ) ] ;
+    rdfs:range xsd:integer .
+
+remo:papelNoTreino a owl:DatatypeProperty ;
+    rdfs:comment "Função da sessão no treino diário, quando conhecida."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range xsd:string .
+
+remo:paraAtleta a owl:ObjectProperty ;
+    rdfs:comment "Atleta a quem se destina a informação."@pt ;
+    rdfs:range remo:Atleta .
+
+remo:pertenceModelo a owl:ObjectProperty ;
+    rdfs:comment "Modelo de treino a que a tabela pertence."@pt ;
+    rdfs:domain remo:TabelaAlvos ;
+    rdfs:range remo:ModeloTreino .
+
+remo:potenciaAlvo a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:W ;
+    rdfs:comment "Potência alvo exata em watts."@pt ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( remo:AlvoCadencia remo:ZonaTreino ) ] ;
+    rdfs:range xsd:decimal .
+
+remo:potenciaAlvoMinima a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:W ;
+    rdfs:comment "Limite inferior inclusivo da potência alvo, em watts; não representa um valor exato."@pt ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( remo:AlvoCadencia remo:ZonaTreino ) ] ;
+    rdfs:range xsd:decimal .
+
+remo:potenciaMediaW a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:W ;
+    rdfs:comment "Potência média em watts, atualmente prevista para blocos contínuos."@pt .
+
+remo:potenciaPorFc a sosa:ObservableProperty ;
+    rdfs:comment "Potência média dividida pela frequência cardíaca média do mesmo bloco, em W/bpm."@pt .
+
+remo:realizadaPor a owl:ObjectProperty ;
+    rdfs:comment "Atleta que realizou a sessão."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range remo:Atleta .
+
+remo:repeticoesPlaneadas a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:NUM ;
+    rdfs:comment "Número de repetições por bloco, se aplicável."@pt ;
+    rdfs:domain remo:OpcaoPlaneada ;
+    rdfs:range xsd:integer .
+
+remo:ressalva a owl:DatatypeProperty ;
+    rdfs:comment "Condição, exceção ou limitação de validade ou interpretação."@pt ;
+    rdfs:range xsd:string .
+
+remo:segmentosSemDistancia a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:NUM ;
+    rdfs:comment "Número de segmentos sem distância explícita nem estimativa."@pt ;
+    rdfs:domain remo:OpcaoPlaneada ;
+    rdfs:range xsd:integer .
+
+remo:tabelaAlvosPlaneada a owl:ObjectProperty ;
+    rdfs:comment "Tabela de alvos associada ao plano de treino."@pt ;
+    rdfs:domain remo:PlanoTreino ;
+    rdfs:range remo:TabelaAlvos .
+
+remo:tabelaAplicada a owl:ObjectProperty ;
+    rdfs:comment "Tabela aplicável à sessão realizada, quando determinada inequivocamente."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range remo:TabelaAlvos .
+
+remo:temAlvo a owl:ObjectProperty ;
+    rdfs:comment "Liga a tabela a um alvo."@pt ;
+    rdfs:domain remo:TabelaAlvos ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( remo:AlvoCadencia remo:ZonaTreino ) ] .
+
+remo:temBlocoContinuo a owl:ObjectProperty ;
+    rdfs:comment "Liga uma sessão a um bloco contínuo."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range remo:BlocoContinuo .
+
+remo:temIntervalo a owl:ObjectProperty ;
+    rdfs:comment "Liga a sessão a uma série de trabalho."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range remo:Intervalo .
+
+remo:temOpcaoPlaneada a owl:ObjectProperty ;
+    rdfs:comment "Liga o plano a uma opção de execução."@pt ;
+    rdfs:domain remo:PlanoTreino ;
+    rdfs:range remo:OpcaoPlaneada .
+
+remo:temParcial a owl:ObjectProperty ;
+    rdfs:comment "Liga a sessão a um parcial."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range remo:Parcial .
+
+remo:temSegmentoPlaneado a owl:ObjectProperty ;
+    rdfs:comment "Liga a opção aos seus segmentos."@pt ;
+    rdfs:domain remo:OpcaoPlaneada ;
+    rdfs:range remo:SegmentoPlaneado .
+
+remo:tempoDescansoS a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:SEC ;
+    rdfs:comment "Tempo de descanso, em segundos."@pt .
+
+remo:tipoModelo a owl:DatatypeProperty ;
+    rdfs:comment "Tipo de sistema de prescrição de alvos."@pt ;
+    rdfs:domain remo:ModeloTreino ;
+    rdfs:range xsd:string .
+
+remo:toleranciaPotenciaW a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:W ;
+    rdfs:comment "Tolerância de potência em watts para a zona."@pt ;
+    rdfs:domain remo:ZonaTreino ;
+    rdfs:range xsd:decimal .
+
+remo:unidadeEsperada a owl:AnnotationProperty ;
+    rdfs:comment "Unidade QUDT do valor numérico do termo. Só se indica quando a unidade existe no QUDT; nos outros termos (por exemplo potenciaPorFc, em W/bpm) a unidade fica só no rdfs:comment. Não altera a estrutura SOSA: os valores continuam a ser números simples."@pt .
+
+remo:usarFCNaAvaliacao a owl:DatatypeProperty ;
+    rdfs:comment "Indica se a FC da sessão satisfaz critérios objetivos de qualidade; ausência significa não avaliada."@pt ;
+    rdfs:domain remo:Sessao ;
+    rdfs:range xsd:boolean .
+
+remo:variacaoFcEntreTercosBpm a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:BEAT-PER-MIN ;
+    rdfs:comment "Média da FC no último terço menos a média no primeiro terço do intervalo, em bpm."@pt .
+
+remo:variacaoPotenciaEntreTercosW a sosa:ObservableProperty ;
+    remo:unidadeEsperada unit:W ;
+    rdfs:comment "Média da potência no último terço menos a média no primeiro terço do intervalo, em watts."@pt .
+
+remo:vigenteDesde a owl:DatatypeProperty ;
+    rdfs:comment "Data conhecida de entrada em vigor da tabela."@pt ;
+    rdfs:domain remo:TabelaAlvos ;
+    rdfs:range xsd:date .
+
+remo:volumeEstimadoM a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:M ;
+    rdfs:comment "Volume estimado dos segmentos por tempo, em metros, a partir dos alvos."@pt ;
+    rdfs:domain remo:OpcaoPlaneada ;
+    rdfs:range xsd:integer .
+
+remo:volumePrescritoM a owl:DatatypeProperty ;
+    remo:unidadeEsperada unit:M ;
+    rdfs:comment "Volume de trabalho calculado a partir das distâncias explícitas do plano, em metros."@pt ;
+    rdfs:domain remo:OpcaoPlaneada ;
+    rdfs:range xsd:integer .
+
+remo:zonaPlaneada a owl:DatatypeProperty ;
+    rdfs:comment "Zona de treino prescrita do segmento, como está no plano (ex.: Z4, Z3+); o código liga-a ao alvo da tabela com o mesmo codigoZona."@pt ;
+    rdfs:domain remo:SegmentoPlaneado ;
+    rdfs:range xsd:string .
+
+remo:Atleta a owl:Class ;
+    rdfs:comment "Pessoa que realiza treino."@pt .
+
+remo:Intervalo a owl:Class ;
+    rdfs:comment "Série de trabalho de uma sessão intervalada, não o descanso."@pt .
+
+remo:ModeloTreino a owl:Class ;
+    rdfs:comment "Sistema de prescrição de alvos de um treinador."@pt .
+
+remo:Parcial a owl:Class ;
+    rdfs:comment "Parcial (split) registado pelo monitor; a qualidade dos dados deve ser verificada."@pt .
+
+remo:SessaoContinua a owl:Class ;
+    rdfs:comment "Sessão sem séries e descansos programados; inclui treino livre, tempo fixo e distância fixa."@pt ;
+    rdfs:subClassOf remo:Sessao .
+
+remo:BlocoContinuo a owl:Class ;
+    rdfs:comment "Troço selecionado de uma sessão contínua para análise."@pt .
+
+remo:AlvoCadencia a owl:Class ;
+    rdfs:comment "Alvo de potência associado a uma cadência."@pt .
+
+remo:Modalidade a owl:Class ;
+    rdfs:comment "Forma de prática do treino."@pt .
+
+remo:SegmentoPlaneado a owl:Class ;
+    rdfs:comment "Parte ordenada de uma opção de treino planeada."@pt .
+
+remo:ZonaTreino a owl:Class ;
+    rdfs:comment "Alvo de potência associado a uma zona de intensidade."@pt .
+
+remo:TabelaAlvos a owl:Class ;
+    rdfs:comment "Versão datada de uma tabela de alvos."@pt .
+
+remo:PlanoTreino a owl:Class ;
+    rdfs:comment "Treino prescrito para um dia."@pt .
+
+remo:OpcaoPlaneada a owl:Class ;
+    rdfs:comment "Opção de execução de um plano de treino, incluindo modalidade e estrutura de séries."@pt .
+
+remo:Sessao a owl:Class ;
+    rdfs:comment "Registo individual de uma sessão de treino."@pt .
+

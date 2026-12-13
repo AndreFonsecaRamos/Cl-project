@@ -1,0 +1,23 @@
+# Resposta certa: cadência média de cada série do treino de 7 de março de 2025 que acabou às 19:32.
+
+PREFIX remo: <http://example.org/remo#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?ordem ?cadencia_spm
+WHERE {
+    {
+        ?sessao a remo:Sessao;
+            remo:dataFim ?fim;
+            remo:temIntervalo ?intervalo.
+        ?intervalo remo:ordemNoTreino ?ordem.
+        FILTER (?fim >= "2025-03-07T19:00:00+00:00"^^xsd:dateTime && ?fim < "2025-03-07T20:00:00+00:00"^^xsd:dateTime)
+    }
+    {
+        ?obs sosa:hasFeatureOfInterest ?intervalo;
+            sosa:observedProperty ?grandeza;
+            sosa:hasSimpleResult ?cadencia_spm.
+        FILTER (?grandeza = remo:cadenciaMedia)
+    }
+}
+ORDER BY ?ordem

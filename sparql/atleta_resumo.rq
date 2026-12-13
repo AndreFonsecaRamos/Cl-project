@@ -1,0 +1,12 @@
+# Que dados há: nº de sessões do atleta e datas da primeira e da última.
+# Parâmetros: ?atleta
+# Usada em: prompt do treinador (contexto temporal: onde começam e acabam os registos)
+
+PREFIX remo: <http://example.org/remo#>
+
+SELECT (COUNT(?sessao) AS ?sessoes) (MIN(?data) AS ?primeira) (MAX(?data) AS ?ultima)
+WHERE {
+    ?sessao a remo:Sessao;
+        remo:dataInicio ?data;
+        remo:realizadaPor ?atleta.
+}
